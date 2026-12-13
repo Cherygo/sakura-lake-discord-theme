@@ -1,8 +1,8 @@
 /**
  * @name Sakura Lake
  * @author Cherygo
- * @version 1.1.1
- * @description A sunlit lake in Light mode and a moonlit lake in dark modes, with drifting petals, rippling highlights, and themed activity cards. All artwork is embedded.
+ * @version 1.2.0
+ * @description A sunlit lake in Light mode and a moonlit lake in dark modes, with drifting petals, rippling highlights, and full UI theming (settings, streams, tooltips, menus, pickers, activity cards, and non-Nitro profiles). All artwork is embedded.
  */
 
 /* The first two values control the strength of the tint behind text.
@@ -34,6 +34,24 @@
     --sakura-activity-glow: 0 6px 22px rgb(255 182 214 / 14%);
     --sakura-activity-radius: 14px;
     --sakura-activity-blur: 10px;
+    --sakura-surface: rgb(22 20 44 / 92%);
+    --sakura-surface-alt: rgb(15 14 34 / 88%);
+    --sakura-surface-raised: rgb(34 29 62 / 94%);
+    --sakura-settings-sidebar: rgb(16 15 38 / 76%);
+    --sakura-settings-content: rgb(18 17 40 / 84%);
+    --sakura-input-bg: rgb(12 11 28 / 72%);
+    --sakura-input-border: rgb(252 196 224 / 24%);
+    --sakura-stream-backdrop: rgb(12 13 34 / 64%);
+    --sakura-stream-scrim: rgb(12 13 34 / 76%);
+    --sakura-danger: #ff7b9c;
+    --sakura-danger-bg: rgb(255 96 136 / 20%);
+    --sakura-popover-shadow: 0 8px 24px rgb(7 5 26 / 52%);
+    --sakura-scrollbar-thumb: rgb(255 182 214 / 32%);
+    --sakura-scrollbar-thumb-hover: rgb(255 182 214 / 52%);
+    --scrollbar-thin-thumb: var(--sakura-scrollbar-thumb);
+    --scrollbar-thin-track: transparent;
+    --scrollbar-auto-thumb: var(--sakura-scrollbar-thumb);
+    --scrollbar-auto-track: transparent;
     isolation: isolate;
     overflow: hidden;
     background-color: #121530;
@@ -61,6 +79,24 @@
     --sakura-activity-border: var(--sakura-edge);
     --sakura-activity-border-hover: rgb(141 18 76 / 45%);
     --sakura-activity-glow: 0 6px 18px rgb(141 18 76 / 12%);
+    --sakura-surface: rgb(255 248 252 / 94%);
+    --sakura-surface-alt: rgb(250 236 244 / 92%);
+    --sakura-surface-raised: rgb(255 242 249 / 96%);
+    --sakura-settings-sidebar: rgb(255 244 250 / 80%);
+    --sakura-settings-content: rgb(255 248 252 / 88%);
+    --sakura-input-bg: rgb(255 236 246 / 78%);
+    --sakura-input-border: rgb(128 37 81 / 26%);
+    --sakura-stream-backdrop: rgb(255 242 249 / 58%);
+    --sakura-stream-scrim: rgb(42 20 46 / 68%);
+    --sakura-danger: #b3193f;
+    --sakura-danger-bg: rgb(196 32 72 / 14%);
+    --sakura-popover-shadow: 0 8px 24px rgb(92 34 68 / 16%);
+    --sakura-scrollbar-thumb: rgb(141 18 76 / 28%);
+    --sakura-scrollbar-thumb-hover: rgb(141 18 76 / 48%);
+    --scrollbar-thin-thumb: var(--sakura-scrollbar-thumb);
+    --scrollbar-thin-track: transparent;
+    --scrollbar-auto-thumb: var(--sakura-scrollbar-thumb);
+    --scrollbar-auto-track: transparent;
     background-color: #ffeef6;
 }
 
@@ -128,17 +164,64 @@
 
     #app-mount::after,
     #app-mount [class*="nowPlayingColumn_"] [class*="itemCard_"],
-    #app-mount [class*="membersWrap_"] [class*="openOnHover_"] {
+    #app-mount [class*="membersWrap_"] [class*="openOnHover_"],
+    #app-mount .vc-addon-card,
+    #app-mount .vc-settings-quickActions-pill,
+    #app-mount [class*="mainCard_"],
+    #app-mount [class*="drawerSizingWrapper_"] [class*="navButton_"] {
         transition: none;
         transform: none;
     }
 }
 
 @media (prefers-contrast: more), (forced-colors: active) {
-    #app-mount { --sakura-tint: 0.95; }
+    #app-mount {
+        --sakura-tint: 0.95;
+        --sakura-surface: rgb(16 15 36 / 98%);
+        --sakura-surface-alt: rgb(12 11 28 / 98%);
+        --sakura-surface-raised: rgb(26 24 52 / 98%);
+        --sakura-settings-sidebar: rgb(14 13 32 / 96%);
+        --sakura-settings-content: rgb(16 15 36 / 97%);
+        --sakura-input-bg: rgb(10 9 24 / 95%);
+        --sakura-input-border: rgb(255 210 232 / 55%);
+        --sakura-stream-backdrop: rgb(12 13 34 / 92%);
+    }
+
+    .theme-light #app-mount {
+        --sakura-surface: rgb(255 250 253 / 98%);
+        --sakura-surface-alt: rgb(250 238 245 / 98%);
+        --sakura-surface-raised: rgb(255 246 251 / 98%);
+        --sakura-settings-sidebar: rgb(255 246 251 / 96%);
+        --sakura-settings-content: rgb(255 250 253 / 97%);
+        --sakura-input-bg: rgb(255 242 249 / 96%);
+        --sakura-input-border: rgb(110 20 62 / 55%);
+        --sakura-stream-backdrop: rgb(255 246 251 / 90%);
+    }
 }
 
-.high-contrast-mode #app-mount { --sakura-tint: 0.95; }
+.high-contrast-mode #app-mount {
+    --sakura-tint: 0.95;
+    --sakura-surface: rgb(16 15 36 / 98%);
+    --sakura-surface-alt: rgb(12 11 28 / 98%);
+    --sakura-surface-raised: rgb(26 24 52 / 98%);
+    --sakura-settings-sidebar: rgb(14 13 32 / 96%);
+    --sakura-settings-content: rgb(16 15 36 / 97%);
+    --sakura-input-bg: rgb(10 9 24 / 95%);
+    --sakura-input-border: rgb(255 210 232 / 55%);
+    --sakura-stream-backdrop: rgb(12 13 34 / 92%);
+}
+
+.theme-light.high-contrast-mode #app-mount,
+.high-contrast-mode .theme-light #app-mount {
+    --sakura-surface: rgb(255 250 253 / 98%);
+    --sakura-surface-alt: rgb(250 238 245 / 98%);
+    --sakura-surface-raised: rgb(255 246 251 / 98%);
+    --sakura-settings-sidebar: rgb(255 246 251 / 96%);
+    --sakura-settings-content: rgb(255 250 253 / 97%);
+    --sakura-input-bg: rgb(255 242 249 / 96%);
+    --sakura-input-border: rgb(110 20 62 / 55%);
+    --sakura-stream-backdrop: rgb(255 246 251 / 90%);
+}
 
 /* Discord paints a full-window app surface behind its separate backdrop. */
 #app-mount :is([class^="app_"], [class*=" app_"]),
@@ -148,7 +231,7 @@
     background: transparent;
 }
 
-/* Clear the main panes while leaving popovers and settings solid. */
+/* Clear the main panes so the lake artwork shows through. */
 #app-mount :is([class^="chatContent_"], [class*=" chatContent_"],
                [class^="privateChannels_"], [class*=" privateChannels_"]),
 #app-mount :is([class^="sidebarList_"], [class*=" sidebarList_"]) > :is([class^="container_"], [class^="scroller_"]),
@@ -262,10 +345,875 @@
     background: transparent;
 }
 
+/* ==========================================================================
+   Extended UI Coverage (Discord Visual Refresh / Mana)
+   Zero new :has() selectors, zero backdrop-filter on tooltips/settings/lists.
+   ========================================================================== */
+
+/* --- 1. Settings Menu (User Settings, Server Settings, Settings Modal, Vencord) --- */
+#app-mount [class*="layers_"] > [class*="layer_"]:not([class*="baseLayer_"]),
+#app-mount [class*="standardSidebarView_"] {
+    background: var(--sakura-settings-content);
+    color: var(--sakura-text);
+    --background-base-low: var(--sakura-settings-content);
+    --background-base-lower: var(--sakura-settings-sidebar);
+    --background-base-lowest: var(--sakura-surface-alt);
+    --background-surface-high: var(--sakura-surface);
+    --background-surface-higher: var(--sakura-surface-raised);
+    --background-surface-highest: var(--sakura-surface-raised);
+    --background-mod-subtle: var(--sakura-hover);
+    --background-mod-muted: var(--sakura-hover);
+    --background-mod-normal: var(--sakura-selected);
+    --card-background-default: var(--sakura-activity-bg);
+    --card-border-default: var(--sakura-edge);
+    --card-secondary-bg: var(--sakura-activity-inner);
+    --input-background-default: var(--sakura-input-bg);
+    --input-border-default: var(--sakura-input-border);
+    --input-placeholder-text-default: var(--sakura-muted);
+    --border-subtle: var(--sakura-edge);
+    --border-muted: var(--sakura-edge);
+    --border-normal: var(--sakura-input-border);
+    --app-frame-border: var(--sakura-edge);
+    --text-default: var(--sakura-text);
+    --text-strong: var(--sakura-text);
+    --text-muted: var(--sakura-muted);
+    --text-subtle: var(--sakura-muted);
+    --text-link: var(--sakura-accent);
+    --text-brand: var(--sakura-accent);
+    --interactive-text-default: var(--sakura-muted);
+    --interactive-text-hover: var(--sakura-text);
+    --interactive-text-active: var(--sakura-text);
+    --interactive-background-hover: var(--sakura-hover);
+    --interactive-background-selected: var(--sakura-selected);
+    --interactive-background-active: var(--sakura-selected);
+    --control-secondary-background-default: var(--sakura-hover);
+    --control-secondary-background-hover: var(--sakura-selected);
+    --control-secondary-border-default: var(--sakura-edge);
+}
+
+#app-mount [class*="outerContainer_"] > [class*="modal_"],
+#app-mount [class*="modalContentInner_"],
+#app-mount [class*="containerSidenav_"] {
+    background: var(--sakura-settings-content);
+    border-color: var(--sakura-edge);
+    color: var(--sakura-text);
+    --background-base-low: var(--sakura-settings-content);
+    --background-base-lower: var(--sakura-settings-sidebar);
+    --background-base-lowest: var(--sakura-surface-alt);
+    --background-surface-high: var(--sakura-surface);
+    --background-surface-higher: var(--sakura-surface-raised);
+    --card-background-default: var(--sakura-activity-bg);
+    --card-border-default: var(--sakura-edge);
+    --input-background-default: var(--sakura-input-bg);
+    --input-border-default: var(--sakura-input-border);
+    --border-subtle: var(--sakura-edge);
+    --border-muted: var(--sakura-edge);
+    --text-default: var(--sakura-text);
+    --text-strong: var(--sakura-text);
+    --text-muted: var(--sakura-muted);
+    --text-subtle: var(--sakura-muted);
+    --interactive-background-hover: var(--sakura-hover);
+    --interactive-background-selected: var(--sakura-selected);
+    --interactive-background-active: var(--sakura-selected);
+}
+
+#app-mount [class*="outerContainer_"] > [class*="modal_"] {
+    border: 1px solid var(--sakura-edge);
+    border-radius: 14px;
+    box-shadow: var(--sakura-popover-shadow);
+}
+
+#app-mount [class*="sidebarRegion_"],
+#app-mount [class*="sidebarRegionScroller_"],
+#app-mount [class*="containerSidenav_"] [class*="nav_"],
+#app-mount [class*="modalContentInner_"] [class*="nav_"] {
+    background: var(--sakura-settings-sidebar);
+    border-color: var(--sakura-edge);
+}
+
+#app-mount [class*="contentRegion_"],
+#app-mount [class*="contentRegionScroller_"] {
+    background: transparent;
+}
+
+#app-mount [class*="settingsTabBar_"] {
+    border-bottom-color: var(--sakura-edge);
+}
+
+#app-mount [class*="navItem_"]:hover,
+#app-mount [class*="sidebarRegion_"] [role="tab"]:hover {
+    background: var(--sakura-hover);
+    color: var(--sakura-text);
+}
+
+#app-mount [class*="navItemSelected_"],
+#app-mount [class*="navItem_"][class*="selected_"],
+#app-mount [class*="sidebarRegion_"] [role="tab"][aria-selected="true"] {
+    background: var(--sakura-selected);
+    color: var(--sakura-text);
+}
+
+#app-mount [class*="accountProfileCard_"],
+#app-mount [class*="standardSidebarView_"] [class*="card_"],
+#app-mount [class*="contentRegion_"] [class*="card_"] {
+    background: var(--sakura-activity-bg);
+    border: 1px solid var(--sakura-edge);
+    border-radius: 12px;
+}
+
+#app-mount [class*="accountProfileCard_"] [class*="background_"],
+#app-mount [class*="accountProfileCard_"] [class*="fieldList_"] {
+    background: var(--sakura-activity-inner);
+    border-radius: 10px;
+}
+
+#app-mount [class*="toolsContainer_"] [class*="closeButton_"] {
+    border-color: var(--sakura-edge);
+    color: var(--sakura-muted);
+}
+
+#app-mount [class*="toolsContainer_"] [class*="closeButton_"]:hover {
+    background: var(--sakura-hover);
+    border-color: var(--sakura-accent);
+    color: var(--sakura-text);
+}
+
+#app-mount .vc-addon-card,
+#app-mount .vc-card-base.vc-card-normal {
+    background-color: var(--sakura-activity-bg);
+    border-color: var(--sakura-edge);
+    color: var(--sakura-text);
+}
+
+#app-mount .vc-addon-card:hover {
+    background-color: var(--sakura-activity-bg-hover);
+    border-color: var(--sakura-activity-border-hover);
+    box-shadow: var(--sakura-activity-glow);
+}
+
+#app-mount .vc-settings-tab-bar {
+    border-bottom-color: var(--sakura-edge);
+}
+
+#app-mount .vc-settings-theme-links {
+    background-color: var(--sakura-input-bg);
+    border-color: var(--sakura-input-border);
+}
+
+#app-mount .vc-settings-theme-links:focus {
+    background-color: var(--sakura-surface-alt);
+    border-color: var(--sakura-accent);
+}
+
+#app-mount .vc-settings-quickActions-pill {
+    background: var(--sakura-hover);
+    border: 1px solid var(--sakura-edge);
+    color: var(--sakura-text);
+}
+
+#app-mount .vc-settings-quickActions-pill:hover {
+    background: var(--sakura-selected);
+    border-color: var(--sakura-activity-border-hover);
+}
+
+/* --- 2. Currently Played Game & Activity Panels (Bottom-Left Dock, Voice, Profiles) --- */
+#app-mount [class*="panels_"] {
+    color: var(--sakura-text);
+    --background-base-low: var(--sakura-card);
+    --background-base-lower: var(--sakura-surface-alt);
+    --background-surface-high: var(--sakura-surface);
+    --background-mod-subtle: var(--sakura-hover);
+    --background-mod-muted: var(--sakura-hover);
+    --border-subtle: var(--sakura-edge);
+    --border-muted: var(--sakura-edge);
+    --text-default: var(--sakura-text);
+    --text-strong: var(--sakura-text);
+    --text-muted: var(--sakura-muted);
+    --text-subtle: var(--sakura-muted);
+    --interactive-text-default: var(--sakura-muted);
+    --interactive-text-hover: var(--sakura-text);
+    --interactive-background-hover: var(--sakura-hover);
+    --control-secondary-background-hover: var(--sakura-hover);
+}
+
+#app-mount [class*="panels_"] [class*="activityPanel_"],
+#app-mount [class*="panels_"] [class*="panel_"],
+#app-mount [class*="panels_"] [class*="listeningAlong_"],
+#app-mount [class*="panels_"] [class*="connection_"] {
+    background: transparent;
+    border-color: var(--sakura-edge);
+}
+
+#app-mount [class*="panels_"] [class*="clickableGameWrapper_"]:hover,
+#app-mount [class*="panels_"] [class*="gameWrapper_"]:hover {
+    background-color: var(--sakura-hover);
+    border-radius: 8px;
+}
+
+#app-mount [class*="streamPreviewWrapper_"],
+#app-mount [class*="streamPreview_"],
+#app-mount [class*="popoutWrapper_"] [class*="scroller_"] {
+    --background-surface-high: var(--sakura-surface);
+    --background-mod-normal: var(--sakura-surface-alt);
+    --border-subtle: var(--sakura-edge);
+    --text-default: var(--sakura-text);
+    --text-muted: var(--sakura-muted);
+}
+
+#app-mount .user-profile-popout:not(.custom-user-profile-theme) [class*="card_"],
+#app-mount .user-profile-sidebar:not(.custom-user-profile-theme) [class*="card_"],
+#app-mount .user-profile-sidebar-redesign:not(.custom-user-profile-theme) [class*="card_"],
+#app-mount .user-profile-modal:not(.custom-user-profile-theme) [class*="card_"],
+#app-mount .user-profile-modal-v2:not(.custom-user-profile-theme) [class*="card_"] {
+    background: var(--sakura-activity-bg);
+    border: 1px solid var(--sakura-activity-border);
+    border-radius: 10px;
+}
+
+#app-mount .user-profile-popout:not(.custom-user-profile-theme) [class*="clickableContainer_"]:hover > [class*="card_"],
+#app-mount .user-profile-sidebar:not(.custom-user-profile-theme) [class*="clickableContainer_"]:hover > [class*="card_"],
+#app-mount .user-profile-sidebar-redesign:not(.custom-user-profile-theme) [class*="clickableContainer_"]:hover > [class*="card_"],
+#app-mount .user-profile-modal:not(.custom-user-profile-theme) [class*="clickableContainer_"]:hover > [class*="card_"],
+#app-mount .user-profile-modal-v2:not(.custom-user-profile-theme) [class*="clickableContainer_"]:hover > [class*="card_"] {
+    background: var(--sakura-activity-bg-hover);
+    border-color: var(--sakura-activity-border-hover);
+}
+
+/* --- 3. Stream / Voice Call Stage — Replace Pure #000 Pillarboxing / Letterboxing Bars --- */
+/* !important overrides Discord's hardcoded `var(--black)` / inline `rgb(0, 0, 0)` on stream frames.
+   Tint once on the outer stage and clear nested wrappers so alpha never compounds. */
+#app-mount [class*="callContainer_"],
+#app-mount [class*="video_"][class*="normal_"],
+#app-mount [class*="video_"][class*="fullScreen_"],
+#app-mount [class*="video_"][class*="noChat_"],
+#app-mount [class*="wrapper_"][class*="noChat_"],
+#app-mount [class*="wrapper_"][class*="resizable_"] {
+    background: var(--sakura-stream-backdrop) !important;
+    background-color: var(--sakura-stream-backdrop) !important;
+}
+
+#app-mount [class*="callContainer_"] [class*="root_"],
+#app-mount [class*="callContainer_"] [class*="videoGridWrapper_"],
+#app-mount [class*="callContainer_"] [class*="videoGrid_"],
+#app-mount [class*="callContainer_"] [class*="videoSizer_"],
+#app-mount [class*="callContainer_"] [class*="focusedVideo_"],
+#app-mount [class*="callContainer_"] [class*="videoFrame_"],
+#app-mount [class*="callContainer_"] [class*="videoWrapper_"],
+#app-mount [class*="callContainer_"] [class*="videoContainer_"],
+#app-mount [class*="callContainer_"] [class*="tileChild_"] > [class*="wrapper_"],
+#app-mount [class*="callContainer_"] video,
+#app-mount video.media-engine-video {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+#app-mount [class*="channelChatWrapper_"],
+#app-mount [class*="wrapper_"][class*="minimum_"],
+#app-mount [class*="wrapper_"][class*="sidebarOpen_"] {
+    background: transparent;
+    --background-base-lowest: transparent;
+    --background-base-lower: var(--sakura-stream-backdrop);
+    --background-surface-high: var(--sakura-surface);
+    --border-subtle: var(--sakura-edge);
+}
+
+#app-mount [class*="callContainer_"] [class*="gradientContainer_"],
+#app-mount [class*="videoControls_"] {
+    background-image: linear-gradient(
+        180deg,
+        var(--sakura-stream-scrim) 0%,
+        transparent 28%,
+        transparent 72%,
+        var(--sakura-stream-scrim) 100%
+    );
+}
+
+#app-mount [class*="callContainer_"] [class*="tile_"] {
+    border-radius: 10px;
+}
+
+#app-mount [class*="overlayTitle_"],
+#app-mount [class*="experimentOverlayTitle_"],
+#app-mount [class*="controlUserContainer_"] {
+    background: var(--sakura-stream-scrim);
+    border: 1px solid var(--sakura-edge);
+    color: #fff6fc;
+}
+
+#app-mount [class*="pictureInPictureVideo_"] {
+    background: var(--sakura-stream-backdrop);
+    border: 1px solid var(--sakura-edge);
+    box-shadow: var(--sakura-popover-shadow);
+}
+
+/* --- 4. Server Hover Pop Up & Tooltips (Zero backdrop-filter, Zero :has(), Lag-Free) --- */
+#app-mount [class*="tooltip_"]:not([class*="tooltipBrand_"]):not([class*="tooltipRed_"]):not([class*="tooltipGreen_"]),
+#app-mount [class*="tooltipPrimary_"],
+#app-mount [class*="listItemTooltip_"] {
+    background-color: var(--sakura-surface);
+    color: var(--sakura-text);
+    border: 1px solid var(--sakura-edge);
+    box-shadow: var(--sakura-popover-shadow);
+    --background-surface-high: var(--sakura-surface);
+    --background-surface-highest: var(--sakura-surface-raised);
+    --background-base-lowest: var(--sakura-surface-alt);
+    --border-subtle: var(--sakura-edge);
+    --text-default: var(--sakura-text);
+    --text-strong: var(--sakura-text);
+    --text-muted: var(--sakura-muted);
+    --tooltip-pointer-bg: var(--sakura-surface);
+}
+
+#app-mount [class*="tooltipContent_"],
+#app-mount [class*="guildTooltipWrapper_"],
+#app-mount [class*="guildNameText_"] {
+    color: var(--sakura-text);
+}
+
+#app-mount [class*="stageListenerPill_"] {
+    background-color: var(--sakura-surface-alt);
+    border: 1px solid var(--sakura-edge);
+    color: var(--sakura-text);
+}
+
+#app-mount [class*="caretIcon_"] [class*="caretFill_"] {
+    fill: var(--sakura-surface);
+}
+
+#app-mount [class*="caretIcon_"] [class*="caretStroke_"] {
+    stroke: var(--sakura-edge);
+}
+
+#app-mount [class*="tooltipPrimary_"] [class*="tooltipPointer_"] {
+    border-top-color: var(--sakura-surface);
+}
+
+/* --- 5. User Right-Click Context Menus & Submenus --- */
+#app-mount [role="menu"][class*="menu_"],
+#app-mount [class*="menu_"][class*="flexible_"],
+#app-mount [class*="menu_"][class*="fixed_"],
+#app-mount [class*="submenu_"] {
+    background: var(--sakura-surface);
+    background-color: var(--sakura-surface);
+    border: 1px solid var(--sakura-edge);
+    border-radius: 10px;
+    box-shadow: var(--sakura-popover-shadow);
+    color: var(--sakura-text);
+    --background-surface-high: var(--sakura-surface);
+    --background-surface-higher: var(--sakura-surface);
+    --background-mod-subtle: var(--sakura-hover);
+    --border-subtle: var(--sakura-edge);
+    --app-frame-border: var(--sakura-edge);
+    --text-default: var(--sakura-text);
+    --text-strong: var(--sakura-text);
+    --text-muted: var(--sakura-muted);
+    --text-subtle: var(--sakura-muted);
+    --text-brand: var(--sakura-accent);
+    --interactive-text-default: var(--sakura-text);
+    --interactive-text-hover: var(--sakura-text);
+    --interactive-text-active: var(--sakura-text);
+    --interactive-background-hover: var(--sakura-hover);
+    --interactive-background-active: var(--sakura-selected);
+    --control-brand-foreground-new: var(--sakura-accent);
+    --text-feedback-critical: var(--sakura-danger);
+    --icon-feedback-critical: var(--sakura-danger);
+    --background-feedback-mod-critical: var(--sakura-danger-bg);
+}
+
+#app-mount [role="menu"][class*="menu_"] [class*="separator_"],
+#app-mount [class*="submenu_"] [class*="separator_"] {
+    border-bottom-color: var(--sakura-edge);
+}
+
+#app-mount [role="menu"][class*="menu_"] [class*="colorDefault_"][class*="focused_"],
+#app-mount [class*="submenu_"] [class*="colorDefault_"][class*="focused_"] {
+    background-color: var(--sakura-selected);
+    border-radius: 6px;
+    color: var(--sakura-text);
+}
+
+#app-mount [role="menu"][class*="menu_"] [class*="colorDefault_"][class*="focused_"] :is([class*="label_"], [class*="caret_"], [class*="subtext_"], [class*="icon_"]),
+#app-mount [class*="submenu_"] [class*="colorDefault_"][class*="focused_"] :is([class*="label_"], [class*="caret_"], [class*="subtext_"], [class*="icon_"]) {
+    color: var(--sakura-text);
+}
+
+#app-mount [role="menu"][class*="menu_"] [class*="colorDanger_"],
+#app-mount [class*="submenu_"] [class*="colorDanger_"] {
+    color: var(--sakura-danger);
+}
+
+#app-mount [role="menu"][class*="menu_"] [class*="colorDanger_"][class*="focused_"],
+#app-mount [class*="submenu_"] [class*="colorDanger_"][class*="focused_"] {
+    background-color: var(--sakura-danger-bg);
+    border-radius: 6px;
+    color: var(--sakura-danger);
+}
+
+#app-mount [role="menu"][class*="menu_"] [class*="groupLabel_"] {
+    color: var(--sakura-muted);
+}
+
+#app-mount [role="menu"][class*="menu_"] [class*="button_"][role="menuitem"],
+#app-mount [role="menu"][class*="menu_"] [class*="sliderContainer_"] {
+    background-color: var(--sakura-surface-alt);
+    border-color: var(--sakura-edge);
+}
+
+#app-mount [role="menu"][class*="menu_"] [class*="button_"][role="menuitem"]:hover {
+    background-color: var(--sakura-selected);
+}
+
+/* --- 6. Emoji / GIF / Sticker / Soundboard Menus (Expression Picker) --- */
+#app-mount [class*="drawerSizingWrapper_"] [class*="contentWrapper_"],
+#app-mount [class*="drawerSizingWrapper_"] [class*="chrome_"],
+#app-mount [class*="emojiPicker_"] {
+    --background-surface-high: var(--sakura-surface);
+    --background-surface-higher: var(--sakura-surface-alt);
+    --background-surface-highest: var(--sakura-surface-raised);
+    --background-base-low: var(--sakura-selected);
+    --background-base-lower: var(--sakura-surface-alt);
+    --background-base-lowest: var(--sakura-input-bg);
+    --background-mod-subtle: var(--sakura-hover);
+    --background-mod-normal: var(--sakura-selected);
+    --background-mod-strong: var(--sakura-selected);
+    --custom-expression-picker-list-background: var(--sakura-surface-alt);
+    --custom-emoji-picker-item-selected-background: var(--sakura-selected);
+    --custom-soundboard-button-background: var(--sakura-activity-bg);
+    --input-background-default: var(--sakura-input-bg);
+    --input-border-default: var(--sakura-input-border);
+    --border-subtle: var(--sakura-edge);
+    --border-normal: var(--sakura-edge);
+    --text-default: var(--sakura-text);
+    --text-strong: var(--sakura-text);
+    --text-muted: var(--sakura-muted);
+    --text-subtle: var(--sakura-muted);
+    --interactive-text-default: var(--sakura-muted);
+    --interactive-text-hover: var(--sakura-text);
+    --interactive-text-active: var(--sakura-text);
+    --interactive-background-hover: var(--sakura-hover);
+    --interactive-background-selected: var(--sakura-selected);
+    --control-secondary-background-hover: var(--sakura-hover);
+    --control-secondary-background-active: var(--sakura-selected);
+    color: var(--sakura-text);
+}
+
+#app-mount [class*="drawerSizingWrapper_"] [class*="contentWrapper_"],
+#app-mount [class*="emojiPicker_"] {
+    background-color: var(--sakura-surface);
+    border: 1px solid var(--sakura-edge);
+    box-shadow: var(--sakura-popover-shadow);
+}
+
+#app-mount [class*="emojiPickerHasTabWrapper_"] [class*="emojiPicker_"] {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+#app-mount [class*="drawerSizingWrapper_"] [class*="navButton_"] {
+    color: var(--sakura-muted);
+}
+
+#app-mount [class*="drawerSizingWrapper_"] [class*="navButton_"]:hover {
+    background-color: var(--sakura-hover);
+    color: var(--sakura-text);
+}
+
+#app-mount [class*="drawerSizingWrapper_"] [class*="navButtonActive_"] {
+    background-color: var(--sakura-selected);
+    color: var(--sakura-text);
+}
+
+#app-mount [class*="emojiPicker_"] [class*="categoryList_"],
+#app-mount [class*="drawerSizingWrapper_"] [class*="categoryList_"] {
+    background-color: var(--sakura-surface);
+    border-inline-end: 1px solid var(--sakura-edge);
+}
+
+#app-mount [class*="emojiPicker_"] [class*="bodyWrapper_"] {
+    background-color: var(--sakura-surface-alt);
+}
+
+#app-mount [class*="emojiPickerListWrapper_"] [class*="wrapper_"],
+#app-mount [class*="categorySection_"] > [class*="wrapper_"],
+#app-mount [class*="drawerSizingWrapper_"] [class*="inspector_"],
+#app-mount [class*="emojiPicker_"] [class*="inspector_"] {
+    background-color: var(--sakura-surface);
+    border-color: var(--sakura-edge);
+}
+
+/* Overrides Discord's own !important on .emojiHeader_ */
+#app-mount [class*="emojiHeader_"] {
+    background-color: var(--sakura-surface) !important;
+}
+
+#app-mount [class*="emojiItemSelected_"] {
+    background-color: var(--sakura-selected);
+    border-radius: 6px;
+}
+
+#app-mount [class*="diversitySelectorOptions_"],
+#app-mount [class*="diversitySelectorPopout_"] {
+    background-color: var(--sakura-surface-raised);
+    border: 1px solid var(--sakura-edge);
+    box-shadow: var(--sakura-popover-shadow);
+}
+
+#app-mount [class*="drawerSizingWrapper_"] [class*="categoryBar_"] {
+    background-color: var(--sakura-surface-raised);
+    border-color: var(--sakura-edge);
+}
+
+#app-mount [class*="drawerSizingWrapper_"] [class*="categoryFade_"] {
+    background-color: var(--sakura-stream-scrim);
+}
+
+#app-mount [class*="drawerSizingWrapper_"] [class*="searchBar_"] {
+    background-color: var(--sakura-input-bg);
+    border: 1px solid var(--sakura-input-border);
+}
+
+#app-mount [class*="soundButtonWrapper_"] {
+    background: var(--sakura-activity-bg);
+    border: 1px solid var(--sakura-edge);
+}
+
+#app-mount [class*="soundButton_"]:hover {
+    background: var(--sakura-activity-bg-hover);
+    border-color: var(--sakura-activity-border-hover);
+}
+
+/* --- 7. DM User Right Sidebar & Non-Custom User Profiles (Preserves Nitro Profiles) --- */
+#app-mount [class*="profilePanel_"] {
+    background: transparent;
+    border-inline-start: 1px solid var(--sakura-edge);
+}
+
+#app-mount .user-profile-sidebar:not(.custom-user-profile-theme),
+#app-mount .user-profile-sidebar-redesign:not(.custom-user-profile-theme),
 #app-mount .user-profile-popout:not(.custom-user-profile-theme),
-#app-mount .user-profile-sidebar:not(.custom-user-profile-theme) {
+#app-mount .user-profile-modal:not(.custom-user-profile-theme),
+#app-mount .user-profile-modal-v2:not(.custom-user-profile-theme) {
+    color: var(--sakura-text);
+    --background-surface-high: var(--sakura-surface);
+    --background-surface-higher: var(--sakura-surface-raised);
+    --background-surface-highest: var(--sakura-surface-raised);
+    --background-base-low: var(--sakura-surface);
+    --background-base-lower: var(--sakura-surface-alt);
+    --background-base-lowest: var(--sakura-input-bg);
+    --chat-background-default: var(--sakura-rail);
+    --background-mod-subtle: var(--sakura-hover);
+    --background-mod-muted: var(--sakura-hover);
+    --background-mod-normal: var(--sakura-selected);
     --user-profile-overlay-background: var(--sakura-activity-bg);
-    --user-profile-border: var(--sakura-activity-border);
+    --user-profile-overlay-background-hover: var(--sakura-activity-bg-hover);
+    --user-profile-background-hover: var(--sakura-hover);
+    --user-profile-border: var(--sakura-edge);
+    --card-background-default: var(--sakura-activity-bg);
+    --card-border-default: var(--sakura-edge);
+    --input-background-default: var(--sakura-input-bg);
+    --input-border-default: var(--sakura-input-border);
+    --border-subtle: var(--sakura-edge);
+    --border-muted: var(--sakura-edge);
+    --text-default: var(--sakura-text);
+    --text-strong: var(--sakura-text);
+    --text-muted: var(--sakura-muted);
+    --text-subtle: var(--sakura-muted);
+    --text-link: var(--sakura-accent);
+    --text-brand: var(--sakura-accent);
+    --interactive-text-default: var(--sakura-muted);
+    --interactive-text-hover: var(--sakura-text);
+    --interactive-text-active: var(--sakura-text);
+    --interactive-background-hover: var(--sakura-hover);
+    --interactive-background-selected: var(--sakura-selected);
+    --control-secondary-background-default: var(--sakura-hover);
+    --control-secondary-background-hover: var(--sakura-selected);
+}
+
+#app-mount .user-profile-sidebar:not(.custom-user-profile-theme),
+#app-mount .user-profile-sidebar-redesign:not(.custom-user-profile-theme) {
+    background: var(--sakura-rail);
+    border-inline-start: 1px solid var(--sakura-edge);
+}
+
+#app-mount .user-profile-popout:not(.custom-user-profile-theme),
+#app-mount .user-profile-modal:not(.custom-user-profile-theme),
+#app-mount .user-profile-modal-v2:not(.custom-user-profile-theme) {
+    background: var(--sakura-surface);
+    border: 1px solid var(--sakura-edge);
+    box-shadow: var(--sakura-popover-shadow);
+}
+
+#app-mount .user-profile-sidebar:not(.custom-user-profile-theme) [class*="inner_"],
+#app-mount .user-profile-sidebar-redesign:not(.custom-user-profile-theme) [class*="inner_"],
+#app-mount .user-profile-popout:not(.custom-user-profile-theme) [class*="inner_"],
+#app-mount .user-profile-modal:not(.custom-user-profile-theme) [class*="inner_"],
+#app-mount .user-profile-modal-v2:not(.custom-user-profile-theme) [class*="inner_"] {
+    background: transparent;
+}
+
+#app-mount .user-profile-sidebar:not(.custom-user-profile-theme) [class*="overlay_"],
+#app-mount .user-profile-sidebar-redesign:not(.custom-user-profile-theme) [class*="overlay_"],
+#app-mount .user-profile-popout:not(.custom-user-profile-theme) [class*="overlay_"],
+#app-mount .user-profile-modal:not(.custom-user-profile-theme) [class*="overlay_"],
+#app-mount .user-profile-modal-v2:not(.custom-user-profile-theme) [class*="overlay_"] {
+    background: var(--sakura-activity-bg);
+    border: 1px solid var(--sakura-edge);
+}
+
+#app-mount .user-profile-sidebar:not(.custom-user-profile-theme) [class*="banner_"],
+#app-mount .user-profile-sidebar-redesign:not(.custom-user-profile-theme) [class*="banner_"],
+#app-mount .user-profile-popout:not(.custom-user-profile-theme) [class*="banner_"],
+#app-mount .user-profile-modal-v2:not(.custom-user-profile-theme) [class*="banner_"] {
+    background-color: var(--sakura-surface-alt);
+}
+
+#app-mount .user-profile-sidebar:not(.custom-user-profile-theme) [class*="note_"] textarea,
+#app-mount .user-profile-sidebar-redesign:not(.custom-user-profile-theme) [class*="note_"] textarea,
+#app-mount .user-profile-popout:not(.custom-user-profile-theme) [class*="note_"] textarea,
+#app-mount .user-profile-modal-v2:not(.custom-user-profile-theme) [class*="note_"] textarea {
+    background-color: var(--sakura-input-bg);
+    border: 1px solid transparent;
+    color: var(--sakura-text);
+}
+
+#app-mount .user-profile-sidebar:not(.custom-user-profile-theme) [class*="note_"] textarea:focus,
+#app-mount .user-profile-sidebar-redesign:not(.custom-user-profile-theme) [class*="note_"] textarea:focus,
+#app-mount .user-profile-popout:not(.custom-user-profile-theme) [class*="note_"] textarea:focus,
+#app-mount .user-profile-modal-v2:not(.custom-user-profile-theme) [class*="note_"] textarea:focus {
+    border-color: var(--sakura-accent);
+}
+
+/* --- 8. Search, Pinned/Inbox/Threads, Autocomplete, Modals, Quick Switcher, Forum, Chat Polish --- */
+#app-mount [class*="searchResultsWrap_"] {
+    background: var(--sakura-rail);
+    border-inline-start: 1px solid var(--sakura-edge);
+    color: var(--sakura-text);
+    --background-base-lowest: var(--sakura-surface-alt);
+    --background-base-lower: var(--sakura-surface-alt);
+    --background-surface-high: var(--sakura-surface);
+    --border-subtle: var(--sakura-edge);
+    --app-frame-border: var(--sakura-edge);
+    --text-default: var(--sakura-text);
+    --text-strong: var(--sakura-text);
+    --text-muted: var(--sakura-muted);
+}
+
+#app-mount [class*="searchResultsWrap_"] [class*="searchHeader_"] {
+    background: var(--sakura-surface-alt);
+    border-bottom: 1px solid var(--sakura-edge);
+}
+
+#app-mount [class*="searchResultsWrap_"] [class*="searchResult_"],
+#app-mount [class*="searchPopout_"] {
+    background: var(--sakura-surface);
+    border: 1px solid var(--sakura-edge);
+    border-radius: 10px;
+}
+
+#app-mount [class*="messagesPopoutWrap_"],
+#app-mount [class*="recentMentionsPopout_"],
+#app-mount [class*="browser_"][role="dialog"],
+#app-mount [class*="browser_"] [class*="pane_"] {
+    background: var(--sakura-surface);
+    background-color: var(--sakura-surface);
+    border: 1px solid var(--sakura-edge);
+    box-shadow: var(--sakura-popover-shadow);
+    color: var(--sakura-text);
+    --background-surface-high: var(--sakura-surface);
+    --background-surface-higher: var(--sakura-surface-raised);
+    --background-base-low: var(--sakura-surface);
+    --background-base-lower: var(--sakura-surface-alt);
+    --background-mod-subtle: var(--sakura-hover);
+    --background-mod-strong: var(--sakura-selected);
+    --border-subtle: var(--sakura-edge);
+    --border-muted: var(--sakura-edge);
+    --text-default: var(--sakura-text);
+    --text-strong: var(--sakura-text);
+    --text-muted: var(--sakura-muted);
+}
+
+#app-mount [class*="messagesPopoutWrap_"] [class*="header_"],
+#app-mount [class*="recentMentionsPopout_"] [class*="header_"] {
+    background-color: var(--sakura-surface-alt);
+    border-bottom: 1px solid var(--sakura-edge);
+}
+
+#app-mount [class*="messagesPopoutWrap_"] [class*="messageGroupWrapper_"] {
+    background-color: var(--sakura-activity-bg);
+    border-color: var(--sakura-edge);
+}
+
+#app-mount [class*="autocomplete_"] {
+    background-color: var(--sakura-surface);
+    border: 1px solid var(--sakura-edge);
+    box-shadow: var(--sakura-popover-shadow);
+    color: var(--sakura-text);
+    --background-surface-high: var(--sakura-surface);
+    --background-base-lowest: var(--sakura-surface-alt);
+    --border-subtle: var(--sakura-edge);
+    --text-default: var(--sakura-text);
+    --text-strong: var(--sakura-text);
+    --text-muted: var(--sakura-muted);
+    --interactive-text-default: var(--sakura-text);
+    --interactive-background-hover: var(--sakura-selected);
+}
+
+#app-mount [class*="autocomplete_"] [class*="categoryHeader_"] {
+    background-color: var(--sakura-surface-alt);
+    color: var(--sakura-muted);
+}
+
+#app-mount [class*="autocomplete_"] [aria-selected="true"] > [class*="base_"],
+#app-mount [class*="autocomplete_"] [class*="selected_"] {
+    background-color: var(--sakura-selected);
+    color: var(--sakura-text);
+}
+
+#app-mount [role="dialog"][class*="root_"],
+#app-mount [class*="modalRoot_"] {
+    background-color: var(--sakura-surface);
+    border: 1px solid var(--sakura-edge);
+    box-shadow: var(--sakura-popover-shadow);
+    color: var(--sakura-text);
+    --modal-background: var(--sakura-surface);
+    --modal-footer-background: var(--sakura-surface-alt);
+    --background-base-low: var(--sakura-surface);
+    --background-base-lower: var(--sakura-surface-alt);
+    --background-base-lowest: var(--sakura-input-bg);
+    --background-surface-high: var(--sakura-surface);
+    --background-surface-higher: var(--sakura-surface-raised);
+    --background-mod-subtle: var(--sakura-hover);
+    --background-mod-normal: var(--sakura-selected);
+    --input-background-default: var(--sakura-input-bg);
+    --input-border-default: var(--sakura-input-border);
+    --input-placeholder-text-default: var(--sakura-muted);
+    --border-subtle: var(--sakura-edge);
+    --border-normal: var(--sakura-edge);
+    --text-default: var(--sakura-text);
+    --text-strong: var(--sakura-text);
+    --text-muted: var(--sakura-muted);
+    --text-subtle: var(--sakura-muted);
+    --text-link: var(--sakura-accent);
+    --interactive-background-hover: var(--sakura-hover);
+    --interactive-background-selected: var(--sakura-selected);
+}
+
+#app-mount [role="dialog"][class*="root_"] [class*="footer_"],
+#app-mount [class*="modalRoot_"] [class*="footer_"] {
+    background-color: var(--sakura-surface-alt);
+    border-top: 1px solid var(--sakura-edge);
+}
+
+#app-mount [class*="quickswitcher_"] {
+    background-color: var(--sakura-surface);
+    border: 1px solid var(--sakura-edge);
+    box-shadow: var(--sakura-popover-shadow);
+    color: var(--sakura-text);
+    --input-background-default: var(--sakura-input-bg);
+    --input-border-default: var(--sakura-input-border);
+    --input-placeholder-text-default: var(--sakura-muted);
+    --background-base-lowest: var(--sakura-surface-alt);
+    --background-mod-normal: transparent;
+    --border-subtle: var(--sakura-edge);
+    --text-default: var(--sakura-text);
+    --text-strong: var(--sakura-text);
+    --text-muted: var(--sakura-muted);
+}
+
+#app-mount [class*="quickswitcher_"] [class*="input_"]:focus {
+    border-color: var(--sakura-accent);
+}
+
+#app-mount [class*="quickswitcher_"] [class*="resultFocused_"],
+#app-mount [class*="quickswitcher_"] [aria-selected="true"] {
+    background-color: var(--sakura-selected);
+    border-radius: 6px;
+}
+
+/* Overrides Discord's own !important on .quickswitcher_ .scroller_::-webkit-scrollbar-track */
+#app-mount [class*="quickswitcher_"] [class*="scroller_"]::-webkit-scrollbar-track {
+    background-color: transparent !important;
+}
+
+#app-mount [role="listbox"][class*="popout_"],
+#app-mount [class*="lookFilled_"][class*="popout_"] {
+    background-color: var(--sakura-surface);
+    border: 1px solid var(--sakura-edge);
+    box-shadow: var(--sakura-popover-shadow);
+    color: var(--sakura-text);
+    --background-surface-higher: var(--sakura-surface);
+    --background-mod-subtle: var(--sakura-hover);
+    --interactive-background-hover: var(--sakura-hover);
+    --interactive-background-selected: var(--sakura-selected);
+    --text-default: var(--sakura-text);
+    --text-subtle: var(--sakura-muted);
+    --interactive-text-hover: var(--sakura-text);
+    --interactive-text-active: var(--sakura-text);
+}
+
+#app-mount [class*="mainCard_"] {
+    background: var(--sakura-activity-bg);
+    border: 1px solid var(--sakura-edge);
+    color: var(--sakura-text);
+}
+
+#app-mount [class*="mainCard_"]:hover {
+    background: var(--sakura-activity-bg-hover);
+    border-color: var(--sakura-activity-border-hover);
+}
+
+#app-mount [class*="mainCard_"] [class*="pill_"] {
+    background-color: var(--sakura-activity-inner);
+    border: 1px solid var(--sakura-edge);
+    color: var(--sakura-text);
+}
+
+#app-mount [class*="embedFull_"] {
+    background: var(--sakura-activity-bg);
+    border-color: var(--sakura-edge);
+    color: var(--sakura-text);
+}
+
+#app-mount [class*="replyBar_"],
+#app-mount [class*="threadSuggestionBar_"],
+#app-mount [class*="attachedBars_"] {
+    background: var(--sakura-surface-alt);
+    border-color: var(--sakura-edge);
+    color: var(--sakura-text);
+}
+
+#app-mount [class*="barBase_"][class*="bottomBar_"],
+#app-mount [class*="jumpToPresentBar_"] {
+    background-color: var(--sakura-surface-raised);
+    border-color: var(--sakura-edge);
+    color: var(--sakura-text);
+}
+
+#app-mount [class*="markup_"] code,
+#app-mount [class*="markup_"] .hljs,
+#app-mount [class*="newMosaicStyle_"] [class*="textContainer_"] {
+    background: var(--sakura-surface-alt);
+    border-color: var(--sakura-edge);
+    color: var(--sakura-text);
+    --text-code: var(--sakura-text);
+}
+
+#app-mount [class*="newMosaicStyle_"] [class*="footer_"] {
+    background-color: var(--sakura-surface);
+    border-color: var(--sakura-edge);
+}
+
+#app-mount [class*="toast_"] [class*="messageContentWrapper_"],
+#app-mount [role="status"][class*="wrapper_"] {
+    background-color: var(--sakura-surface-raised);
+    border: 1px solid var(--sakura-edge);
+    box-shadow: var(--sakura-popover-shadow);
+    color: var(--sakura-text);
+}
+
+#app-mount ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--sakura-scrollbar-thumb-hover);
 }
 
 /* Embedded 4K AVIF wallpapers and static vector SVG motion layers. No external requests. */
