@@ -2,7 +2,7 @@
 
 An animated 4K day/night cherry blossom lake theme for **Discord** (via [Vencord](https://vencord.dev/) or Vesktop), featuring drifting vector petals, shimmering water glints, adaptive main-menu vs. chat backdrop tints, and frosted glass activity cards.
 
-All artwork is embedded directly inside `Sakura-Lake.theme.css` (4K `4:4:4` AVIF day/night scenes + 60fps vector SVG motion overlay), so it works offline with zero external requests.
+All artwork is embedded directly inside `Sakura-Lake.theme.css` (4K `4:4:4` AVIF day/night scenes + GPU-composited static SVG petal & water-glint layers), so it works offline with zero external requests and minimal CPU/GPU overhead even on high-refresh-rate displays.
 
 ## Installation
 
