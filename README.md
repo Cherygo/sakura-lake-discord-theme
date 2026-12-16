@@ -21,12 +21,13 @@ https://raw.githubusercontent.com/Cherygo/sakura-lake-discord-theme/main/Sakura-
 ## Appearance & Customization
 
 - **Night / Day Switching:** Follows Discord's **Dark** (moonlit lake) and **Light** (sunlit lake) appearance settings automatically.
-- **Backdrop Tints:** Lighter tint on the Friends / main menu (`0.35` night / `0.4` day) and a deeper tint inside chats (`0.8` night / `0.9` day) with zero root `:has()` overhead.
-- **Full UI Coverage (v1.2.0):**
-  - **Settings Menus:** User Settings, Server Settings, modern Settings Modal, and Vencord Settings cards/inputs.
+- **Backdrop & Pane Tints:** Lighter tint on the Friends / main menu (`0.35` night / `0.4` day) with a soft center backdrop (`--sakura-friends`), slightly deeper channel/DM sidebar (`--sakura-sidebar`), and a deeper tint inside chats (`0.8` night / `0.9` day) with zero root `:has()` overhead.
+- **Full UI Coverage (v1.3.0):**
+  - **Custom Home Glyph:** Replaces the Discord Home icon with an embedded cherry blossom SVG while keeping Discord's own button hit area, hover/selection state, focus ring, and badges intact.
+  - **Settings Menus:** Single-layer translucent User Settings, Server Settings, modern Settings Modal, and Vencord Settings cards/inputs with a subtle sidebar tonal tint and no double-stacked backgrounds.
   - **Currently Played Game & Activity Panels:** Bottom-left game/voice/listening-along dock, Active Now cards, Member List activity cards, and non-Nitro profile activity cards.
   - **Stream Framing:** Replaces pure `#000` stream pillarboxing/letterboxing black bars with a translucent Sakura Lake backdrop (`--sakura-stream-backdrop`) and soft scrim controls.
-  - **Tooltips & Menus:** Lag-free server hover popups (zero `backdrop-filter`), right-click context menus/submenus, and Emoji / GIF / Sticker / Soundboard expression pickers.
+  - **Tooltips, Menus & Pickers:** Lag-free server hover popups (zero `backdrop-filter`), right-click context menus/submenus, Emoji / GIF / Sticker / Soundboard expression pickers, quick reaction pickers, and message hover quick-action toolbars.
   - **Non-Custom Profiles:** DM right-side user profile sidebar, popouts, and profile modals when a user has no custom Nitro theme (`.custom-user-profile-theme` is strictly preserved).
   - **Additional Surfaces:** Search sidebar/popout, Pinned/Inbox/Threads popouts, chat autocomplete, modals & Quick Switcher (`Ctrl+K`), select dropdowns, forum post cards, embeds, code blocks, toasts, and thin scrollbars.
 - **Pause Animation:** Set `--sakura-motion: none;` in QuickCSS (also honors your OS reduced-motion setting automatically).
