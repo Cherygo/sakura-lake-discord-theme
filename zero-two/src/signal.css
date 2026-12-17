@@ -1,7 +1,7 @@
 /**
  * @name Zero Two • Phantom Signal
  * @author Cherygo
- * @version 1.0.1
+ * @version 1.0.2
  * @description Zero Two by a midnight lake, with a slow CRT sweep, glints on the water and a two-tone Home icon. Embedded 4K artwork.
  */
 
@@ -13,6 +13,8 @@
 }
 
 #app-mount {
+    /* A second Sakura Lake import otherwise paints glints over Zero Two. */
+    --sakura-motion: none;
     --zt-ink: 4 10 21;
     --zt-panel: 11 25 41;
     --zt-raised: 19 43 62;
@@ -24,10 +26,18 @@
     --zt-drift-animation: zt-sweep 20s linear infinite;
 }
 
+/* Fade the sweep out across the figure, including her hand and hair tips.
+   The mask follows the centered 16:9 wallpaper even in narrow windows. */
+#app-mount::before {
+    background-size: 100% 100%;
+    mask: linear-gradient(90deg, black 24%, transparent 31% 80%, black 87%)
+          center / max(100%, 177.777778vh) 100% no-repeat;
+}
+
 /* The 1600 × 160 strip starts 160 units below center in the 1600 × 900 artwork.
    Its scale follows the larger of the wallpaper's width and height ratios. */
 #app-mount::after {
-    top: 50%;
+    inset: 50% auto auto 0;
     aspect-ratio: 10;
     min-height: 17.777778%;
     transform: translateY(100%);
