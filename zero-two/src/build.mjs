@@ -31,7 +31,7 @@ for (const [scene, name] of [['roses', 'Thorn-Garden'], ['signal', 'Phantom-Sign
         .replace('url("lights.svg")', lights(scene))
         .replace('url("petals.svg")', () => svgURL(read('petals.svg')))
     const image = read(scene + '.avif').toString('base64')
-    const result = css + '\n#app-mount { background-image: url("data:image/avif;base64,' + image + '"); }\n'
+    const result = css + '\n#app-mount { background-image: var(--zt-shading), url("data:image/avif;base64,' + image + '"); }\n'
     const file = new URL('../Zero-Two-' + name + '.theme.css', import.meta.url)
     writeFileSync(file, result)
     console.log(file.pathname, Buffer.byteLength(result), 'bytes')

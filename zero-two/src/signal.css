@@ -1,7 +1,7 @@
 /**
  * @name Zero Two • Phantom Signal
  * @author Cherygo
- * @version 1.0.0
+ * @version 1.0.1
  * @description Zero Two by a midnight lake, with a slow CRT sweep, glints on the water and a two-tone Home icon. Embedded 4K artwork.
  */
 
@@ -21,10 +21,16 @@
     --zt-muted: #cfdfed;
     --zt-drift: linear-gradient(transparent, rgb(104 231 255 / 8%) 96%, rgb(148 242 255 / 23%) 98%, transparent);
     --zt-drift-inset: -7vh 0 100% 0;
-    --zt-drift-animation: zt-sweep 20s steps(240) infinite;
-    /* Only the strip from y=610 to 770 of the 1600 × 900 cover needs glints. */
-    --zt-lights-height: max(10vw, 17.7778vh);
-    --zt-lights-top: calc(50% + var(--zt-lights-height));
+    --zt-drift-animation: zt-sweep 20s linear infinite;
+}
+
+/* The 1600 × 160 strip starts 160 units below center in the 1600 × 900 artwork.
+   Its scale follows the larger of the wallpaper's width and height ratios. */
+#app-mount::after {
+    top: 50%;
+    aspect-ratio: 10;
+    min-height: 17.777778%;
+    transform: translateY(100%);
 }
 
 .theme-light #app-mount {

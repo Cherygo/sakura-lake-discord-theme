@@ -43,7 +43,12 @@
     --scrollbar-auto-track: transparent;
     isolation: isolate;
     overflow: hidden;
-    background: rgb(var(--zt-ink)) center / cover no-repeat;
+    background-color: rgb(var(--zt-ink));
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    --zt-shading: linear-gradient(180deg, rgb(var(--zt-ink) / 32%), transparent 14% 86%, rgb(var(--zt-ink) / 15%)),
+                  linear-gradient(rgb(var(--zt-ink) / var(--zt-tint)), rgb(var(--zt-ink) / var(--zt-tint)));
 }
 
 .theme-light #app-mount {
@@ -55,25 +60,13 @@
     --zt-popover-shadow: 0 4px 12px rgb(27 12 33 / 17%);
 }
 
-#app-mount::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    contain: strict;
-    pointer-events: none;
-    background: linear-gradient(180deg, rgb(var(--zt-ink) / 32%), transparent 14% 86%, rgb(var(--zt-ink) / 15%)),
-                rgb(var(--zt-ink) / var(--zt-tint));
-}
-
+/* Both effects share the wallpaper's bounds, even if Discord offsets its inner panes. */
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (prefers-contrast: no-preference) {
     #app-mount::before,
-    #app-mount :is([class^="app_"], [class*=" app_"], [class^="layers_"], [class*=" layers_"])
-        > :is([class^="bg_"], [class*=" bg_"])::before {
+    #app-mount::after {
         content: "";
         display: var(--zt-motion);
         position: absolute;
-        inset: 0;
         contain: strict;
         pointer-events: none;
     }
@@ -82,15 +75,16 @@
         z-index: -2;
         background-image: var(--zt-drift);
         inset: var(--zt-drift-inset);
+        opacity: calc(1 - var(--zt-tint));
         animation: var(--zt-drift-animation);
     }
 
-    #app-mount :is([class^="app_"], [class*=" app_"], [class^="layers_"], [class*=" layers_"])
-        > :is([class^="bg_"], [class*=" bg_"])::before {
-        top: var(--zt-lights-top, 0);
-        height: var(--zt-lights-height, 100%);
+    #app-mount::after {
+        z-index: -1;
+        left: 0;
+        width: 100%;
         background: url("lights.svg") center / cover no-repeat;
-        animation: zt-shimmer 4s steps(8) infinite;
+        animation: zt-shimmer 4s ease-in-out infinite;
     }
 
     @keyframes zt-shimmer {

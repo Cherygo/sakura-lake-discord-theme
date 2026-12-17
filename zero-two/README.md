@@ -25,7 +25,9 @@ To pause motion, paste the following into QuickCSS. Delete the rule to resume. R
 :root { --zt-motion: none !important; }
 ```
 
-For more contrast, raise a tint toward 1. This optional example sets the underlying tint to 45% and the total chat tint to 80% in dark mode. The chat tint cannot go below the underlying tint. The sidebar, Friends list and activity cards also have their own translucent surfaces.
+In dark mode, Thorn Garden uses a 40% base tint and a 76% total chat tint. Phantom Signal uses 20% and 60%. Lower a value to show more of the artwork, or raise it for more contrast. The chat tint cannot go below the base tint.
+
+This optional QuickCSS example sets the base tint to 45% and the total chat tint to 80%. Remove existing tint overrides to see the new defaults.
 
 ```css
 :root {
