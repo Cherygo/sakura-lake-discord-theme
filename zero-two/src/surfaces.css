@@ -1,0 +1,1032 @@
+/* Discord paints a full-window app surface behind its separate backdrop. */
+#app-mount :is([class^="app_"], [class*=" app_"]),
+#app-mount :is([class^="app_"], [class*=" app_"], [class^="layers_"], [class*=" layers_"])
+    > :is([class^="bg_"], [class*=" bg_"]) {
+    background: transparent;
+}
+
+/* Clear the main panes so the wallpaper shows through. */
+#app-mount :is([class^="chatContent_"], [class*=" chatContent_"],
+               [class^="privateChannels_"], [class*=" privateChannels_"]),
+#app-mount :is([class^="sidebarList_"], [class*=" sidebarList_"]) > :is([class^="container_"], [class^="scroller_"]),
+#app-mount :is([class^="sidebarList_"], [class*=" sidebarList_"]) [class^="privateChannels_"] > [class^="scroller_"],
+#app-mount :is([class^="membersWrap_"], [class*=" membersWrap_"]) :is([class^="members_"], [class*=" members_"], [class^="member_"], [class*=" member_"]),
+#app-mount [class^="sidebar_"]:has(> :is([class^="sidebarList_"], [class*=" sidebarList_"]))::after {
+    background: transparent;
+}
+
+/* Stronger backdrop tint in server chats and DMs without root :has() invalidation. */
+#app-mount :is([class^="chat_"], [class*=" chat_"]) {
+    background: rgb(var(--zt-ink) / clamp(0, (var(--zt-chat-tint) - var(--zt-tint)) / max(0.001, 1 - var(--zt-tint)), 1));
+}
+
+/* Only the outer Friends surface needs to detect the tab body. */
+#app-mount :is([class^="container_"], [class*=" container_"]):has(> [class*="tabBody_"]),
+#app-mount [class*="tabBody_"] {
+    background: transparent;
+}
+
+#app-mount [class*="tabBody_"] [class*="peopleColumn_"] {
+    background: var(--zt-friends);
+}
+
+#app-mount [class*="themed_"]:has(+ [class*="tabBody_"]) {
+    --__header-bar-background: transparent;
+    color: var(--zt-text);
+    --text-default: var(--zt-text);
+    --text-strong: var(--zt-text);
+    --interactive-text-default: var(--zt-muted);
+    --interactive-text-active: var(--zt-text);
+    background: var(--zt-rail);
+    border-color: var(--zt-edge);
+}
+
+#app-mount :is([class^="chat_"], [class*=" chat_"], [class^="sidebarList_"], [class*=" sidebarList_"],
+               [class*="tabBody_"], [class^="guilds_"], [class*=" guilds_"],
+               [class^="membersWrap_"], [class*=" membersWrap_"]) {
+    color: var(--zt-text);
+    --text-default: var(--zt-text);
+    --text-muted: var(--zt-muted);
+    --text-link: var(--zt-accent);
+    --text-brand: var(--zt-accent);
+    --channels-default: var(--zt-muted);
+    --interactive-text-default: var(--zt-muted);
+    --interactive-background-hover: var(--zt-hover);
+    --interactive-background-selected: var(--zt-selected);
+    --background-message-hover: var(--zt-hover);
+    --custom-channel-members-bg: transparent;
+    --border-subtle: var(--zt-edge);
+}
+
+#app-mount :is([class^="guilds_"], [class*=" guilds_"],
+               [class^="membersWrap_"], [class*=" membersWrap_"], [class*="nowPlayingColumn_"]),
+#app-mount :is([class^="chat_"], [class*=" chat_"]) [class^="container_"][class*="themed_"],
+#app-mount :is([class^="chat_"], [class*=" chat_"]) [class^="subtitleContainer_"] > section {
+    background: var(--zt-rail);
+    border-color: var(--zt-edge);
+}
+
+#app-mount :is([class^="sidebarList_"], [class*=" sidebarList_"]) {
+    background: var(--zt-sidebar);
+    border-color: var(--zt-edge);
+}
+
+/* Only replace the glyph. Keep Discord's Home button, focus ring and badges. */
+@media (forced-colors: none) {
+    #app-mount [data-list-item-id="guildsnav___home"] {
+        --zt-home-glyph: url("home.svg");
+    }
+
+    #app-mount [data-list-item-id="guildsnav___home"] > [class*="childWrapper"] {
+        background-image: var(--zt-home-glyph);
+        background-position: center;
+        background-size: 80% 80%;
+        background-repeat: no-repeat;
+
+        > :is(svg, img) {
+            opacity: 0;
+        }
+    }
+
+    #app-mount [data-list-item-id="guildsnav___home"] > :not([class*="childWrapper"]) > svg[class*="homeIcon_"] {
+        background-image: var(--zt-home-glyph);
+        background-position: center;
+        background-size: contain;
+        background-repeat: no-repeat;
+
+        > :is(path, g, circle, rect, polygon, use) {
+            opacity: 0;
+        }
+    }
+}
+
+#app-mount :is([class^="panels_"], [class^="channelTextArea_"]:not([class*="inlineContainer_"])) {
+    background: var(--zt-card);
+    border-color: var(--zt-edge);
+    box-shadow: 0 4px 20px rgb(38 12 43 / 10%);
+}
+
+#app-mount [class^="channelTextArea_"] [class*="themedBackground_"],
+#app-mount [class^="formWithLoadedChatInput_"]::before {
+    background: transparent;
+}
+
+#app-mount [class^="channelTextArea_"]:focus-within {
+    border-color: var(--zt-accent);
+}
+
+/* Activity cards: Friends "Active Now", Member List, and non-Nitro user profiles. */
+#app-mount [class*="nowPlayingColumn_"],
+#app-mount [class*="membersWrap_"] {
+    --card-background-default: var(--zt-activity-bg);
+    --card-border-default: var(--zt-activity-border);
+    --background-surface-high: var(--zt-activity-bg);
+    --background-surface-higher: var(--zt-activity-inner);
+    --background-base-lower: var(--zt-activity-inner);
+}
+
+#app-mount [class*="nowPlayingColumn_"] [class*="itemCard_"],
+#app-mount [class*="nowPlayingColumn_"] [class*="emptyCard_"],
+#app-mount [class*="membersWrap_"] [class*="openOnHover_"] {
+    background: var(--zt-activity-bg);
+    border: 1px solid var(--zt-activity-border);
+    border-radius: var(--zt-activity-radius);
+}
+
+#app-mount [class*="nowPlayingColumn_"] [class*="itemCard_"]:hover,
+#app-mount [class*="membersWrap_"] [class*="openOnHover_"]:hover {
+    background: var(--zt-activity-bg-hover);
+    border-color: var(--zt-activity-border-hover);
+}
+
+#app-mount [class*="nowPlayingColumn_"] [class*="itemCard_"] [class*="inset_"] {
+    background: var(--zt-activity-inner);
+    border: 1px solid var(--zt-activity-border);
+    border-radius: calc(var(--zt-activity-radius) - 4px);
+}
+
+#app-mount [class*="nowPlayingColumn_"] [class*="itemCard_"] [class*="section_"] {
+    background: transparent;
+}
+
+/* ==========================================================================
+   Extended UI Coverage (Discord Visual Refresh / Mana)
+   No root :has() selectors, zero backdrop-filter on tooltips/settings/lists.
+   ========================================================================== */
+
+/* --- 1. Settings Menu (User Settings, Server Settings, Settings Modal, Vencord) --- */
+#app-mount [class*="layers_"] > [class*="layer_"]:not([class*="baseLayer_"]),
+#app-mount [class*="standardSidebarView_"] {
+    color: var(--zt-text);
+    --background-base-low: transparent;
+    --background-base-lower: var(--zt-settings-sidebar);
+    --background-base-lowest: var(--zt-surface-alt);
+    --background-surface-high: var(--zt-surface);
+    --background-surface-higher: var(--zt-surface-raised);
+    --background-surface-highest: var(--zt-surface-raised);
+    --background-mod-subtle: var(--zt-hover);
+    --background-mod-muted: var(--zt-hover);
+    --background-mod-normal: var(--zt-selected);
+    --card-background-default: var(--zt-activity-bg);
+    --card-border-default: var(--zt-edge);
+    --card-secondary-bg: var(--zt-activity-inner);
+    --input-background-default: var(--zt-input-bg);
+    --input-border-default: var(--zt-input-border);
+    --input-placeholder-text-default: var(--zt-muted);
+    --border-subtle: var(--zt-edge);
+    --border-muted: var(--zt-edge);
+    --border-normal: var(--zt-input-border);
+    --app-frame-border: var(--zt-edge);
+    --text-default: var(--zt-text);
+    --text-strong: var(--zt-text);
+    --text-muted: var(--zt-muted);
+    --text-subtle: var(--zt-muted);
+    --text-link: var(--zt-accent);
+    --text-brand: var(--zt-accent);
+    --interactive-text-default: var(--zt-muted);
+    --interactive-text-hover: var(--zt-text);
+    --interactive-text-active: var(--zt-text);
+    --interactive-background-hover: var(--zt-hover);
+    --interactive-background-selected: var(--zt-selected);
+    --interactive-background-active: var(--zt-selected);
+    --control-secondary-background-default: var(--zt-hover);
+    --control-secondary-background-hover: var(--zt-selected);
+    --control-secondary-border-default: var(--zt-edge);
+}
+
+#app-mount [class*="outerContainer_"] > [class*="modal_"],
+#app-mount [class*="modalContentInner_"],
+#app-mount [class*="containerSidenav_"] {
+    border-color: var(--zt-edge);
+    color: var(--zt-text);
+    --background-base-low: transparent;
+    --background-base-lower: var(--zt-settings-sidebar);
+    --background-base-lowest: var(--zt-surface-alt);
+    --background-surface-high: var(--zt-surface);
+    --background-surface-higher: var(--zt-surface-raised);
+    --card-background-default: var(--zt-activity-bg);
+    --card-border-default: var(--zt-edge);
+    --input-background-default: var(--zt-input-bg);
+    --input-border-default: var(--zt-input-border);
+    --border-subtle: var(--zt-edge);
+    --border-muted: var(--zt-edge);
+    --text-default: var(--zt-text);
+    --text-strong: var(--zt-text);
+    --text-muted: var(--zt-muted);
+    --text-subtle: var(--zt-muted);
+    --interactive-background-hover: var(--zt-hover);
+    --interactive-background-selected: var(--zt-selected);
+    --interactive-background-active: var(--zt-selected);
+}
+
+#app-mount [class*="standardSidebarView_"],
+#app-mount [class*="outerContainer_"] > [class*="modal_"] {
+    background: var(--zt-settings-content);
+}
+
+#app-mount [class*="outerContainer_"] > [class*="modal_"] {
+    border: 1px solid var(--zt-edge);
+    border-radius: 14px;
+    box-shadow: var(--zt-popover-shadow);
+}
+
+#app-mount [class*="layers_"] > [class*="layer_"]:not([class*="baseLayer_"]),
+#app-mount [class*="modalContentInner_"],
+#app-mount [class*="containerSidenav_"],
+#app-mount [class*="sidebarRegionScroller_"],
+#app-mount [class*="contentRegion_"],
+#app-mount [class*="contentRegionScroller_"] {
+    background: transparent;
+}
+
+#app-mount [class*="sidebarRegion_"],
+#app-mount [class*="containerSidenav_"] :is([class^="nav_"], [class*=" nav_"]),
+#app-mount [class*="modalContentInner_"] :is([class^="nav_"], [class*=" nav_"]) {
+    background: var(--zt-settings-sidebar);
+    border-color: var(--zt-edge);
+}
+
+#app-mount [class*="settingsTabBar_"] {
+    border-bottom-color: var(--zt-edge);
+}
+
+#app-mount [class*="navItem_"]:hover,
+#app-mount [class*="sidebarRegion_"] [role="tab"]:hover {
+    background: var(--zt-hover);
+    color: var(--zt-text);
+}
+
+#app-mount [class*="navItemSelected_"],
+#app-mount [class*="navItem_"][class*="selected_"],
+#app-mount [class*="sidebarRegion_"] [role="tab"][aria-selected="true"] {
+    background: var(--zt-selected);
+    color: var(--zt-text);
+}
+
+#app-mount [class*="accountProfileCard_"],
+#app-mount [class*="standardSidebarView_"] [class*="card_"],
+#app-mount [class*="contentRegion_"] [class*="card_"] {
+    background: var(--zt-activity-bg);
+    border: 1px solid var(--zt-edge);
+    border-radius: 12px;
+}
+
+#app-mount [class*="accountProfileCard_"] [class*="background_"],
+#app-mount [class*="accountProfileCard_"] [class*="fieldList_"] {
+    background: var(--zt-activity-inner);
+    border-radius: 10px;
+}
+
+#app-mount [class*="toolsContainer_"] [class*="closeButton_"] {
+    border-color: var(--zt-edge);
+    color: var(--zt-muted);
+}
+
+#app-mount [class*="toolsContainer_"] [class*="closeButton_"]:hover {
+    background: var(--zt-hover);
+    border-color: var(--zt-accent);
+    color: var(--zt-text);
+}
+
+#app-mount .vc-addon-card,
+#app-mount .vc-card-base.vc-card-normal {
+    background-color: var(--zt-activity-bg);
+    border-color: var(--zt-edge);
+    color: var(--zt-text);
+}
+
+#app-mount .vc-addon-card:hover {
+    background-color: var(--zt-activity-bg-hover);
+    border-color: var(--zt-activity-border-hover);
+}
+
+#app-mount .vc-settings-tab-bar {
+    border-bottom-color: var(--zt-edge);
+}
+
+#app-mount .vc-settings-theme-links {
+    background-color: var(--zt-input-bg);
+    border-color: var(--zt-input-border);
+}
+
+#app-mount .vc-settings-theme-links:focus {
+    background-color: var(--zt-surface-alt);
+    border-color: var(--zt-accent);
+}
+
+#app-mount .vc-settings-quickActions-pill {
+    background: var(--zt-hover);
+    border: 1px solid var(--zt-edge);
+    color: var(--zt-text);
+}
+
+#app-mount .vc-settings-quickActions-pill:hover {
+    background: var(--zt-selected);
+    border-color: var(--zt-activity-border-hover);
+}
+
+/* --- 2. Currently Played Game & Activity Panels (Bottom-Left Dock, Voice, Profiles) --- */
+#app-mount [class*="panels_"] {
+    color: var(--zt-text);
+    --background-base-low: var(--zt-card);
+    --background-base-lower: var(--zt-surface-alt);
+    --background-surface-high: var(--zt-surface);
+    --background-mod-subtle: var(--zt-hover);
+    --background-mod-muted: var(--zt-hover);
+    --border-subtle: var(--zt-edge);
+    --border-muted: var(--zt-edge);
+    --text-default: var(--zt-text);
+    --text-strong: var(--zt-text);
+    --text-muted: var(--zt-muted);
+    --text-subtle: var(--zt-muted);
+    --interactive-text-default: var(--zt-muted);
+    --interactive-text-hover: var(--zt-text);
+    --interactive-background-hover: var(--zt-hover);
+    --control-secondary-background-hover: var(--zt-hover);
+}
+
+#app-mount [class*="panels_"] [class*="activityPanel_"],
+#app-mount [class*="panels_"] [class*="panel_"],
+#app-mount [class*="panels_"] [class*="listeningAlong_"],
+#app-mount [class*="panels_"] [class*="connection_"] {
+    background: transparent;
+    border-color: var(--zt-edge);
+}
+
+#app-mount [class*="panels_"] [class*="clickableGameWrapper_"]:hover,
+#app-mount [class*="panels_"] [class*="gameWrapper_"]:hover {
+    background-color: var(--zt-hover);
+    border-radius: 8px;
+}
+
+#app-mount [class*="streamPreviewWrapper_"],
+#app-mount [class*="streamPreview_"],
+#app-mount [class*="popoutWrapper_"] [class*="scroller_"] {
+    --background-surface-high: var(--zt-surface);
+    --background-mod-normal: var(--zt-surface-alt);
+    --border-subtle: var(--zt-edge);
+    --text-default: var(--zt-text);
+    --text-muted: var(--zt-muted);
+}
+
+#app-mount :is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-modal, .user-profile-modal-v2):not(.custom-user-profile-theme) [class*="card_"] {
+    background: var(--zt-activity-bg);
+    border: 1px solid var(--zt-activity-border);
+    border-radius: 10px;
+}
+
+#app-mount :is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-modal, .user-profile-modal-v2):not(.custom-user-profile-theme) [class*="clickableContainer_"] > [class*="card_"]:hover {
+    background: var(--zt-activity-bg-hover);
+    border-color: var(--zt-activity-border-hover);
+}
+
+/* --- 3. Stream / Voice Call Stage — Replace Pure #000 Pillarboxing / Letterboxing Bars --- */
+/* !important overrides Discord's hardcoded `var(--black)` / inline `rgb(0, 0, 0)` on stream frames.
+   Tint once on the outer stage and clear nested wrappers so alpha never compounds. */
+#app-mount [class*="callContainer_"],
+#app-mount [class*="video_"][class*="normal_"],
+#app-mount [class*="video_"][class*="fullScreen_"],
+#app-mount [class*="video_"][class*="noChat_"],
+#app-mount [class*="wrapper_"][class*="noChat_"],
+#app-mount [class*="wrapper_"][class*="resizable_"] {
+    background: var(--zt-stream-backdrop) !important;
+}
+
+#app-mount [class*="callContainer_"] [class*="root_"],
+#app-mount [class*="callContainer_"] [class*="videoGridWrapper_"],
+#app-mount [class*="callContainer_"] [class*="videoGrid_"],
+#app-mount [class*="callContainer_"] [class*="videoSizer_"],
+#app-mount [class*="callContainer_"] [class*="focusedVideo_"],
+#app-mount [class*="callContainer_"] [class*="videoFrame_"],
+#app-mount [class*="callContainer_"] [class*="videoWrapper_"],
+#app-mount [class*="callContainer_"] [class*="videoContainer_"],
+#app-mount [class*="callContainer_"] [class*="tileChild_"] > [class*="wrapper_"],
+#app-mount [class*="callContainer_"] video,
+#app-mount video.media-engine-video {
+    background: transparent !important;
+}
+
+#app-mount [class*="channelChatWrapper_"],
+#app-mount [class*="wrapper_"][class*="minimum_"],
+#app-mount [class*="wrapper_"][class*="sidebarOpen_"] {
+    background: transparent;
+    --background-base-lowest: transparent;
+    --background-base-lower: var(--zt-stream-backdrop);
+    --background-surface-high: var(--zt-surface);
+    --border-subtle: var(--zt-edge);
+}
+
+#app-mount [class*="callContainer_"] [class*="gradientContainer_"],
+#app-mount [class*="videoControls_"] {
+    background-image: linear-gradient(
+        180deg,
+        var(--zt-stream-scrim) 0%,
+        transparent 28%,
+        transparent 72%,
+        var(--zt-stream-scrim) 100%
+    );
+}
+
+#app-mount [class*="callContainer_"] [class*="tile_"] {
+    border-radius: 10px;
+}
+
+#app-mount [class*="overlayTitle_"],
+#app-mount [class*="experimentOverlayTitle_"],
+#app-mount [class*="controlUserContainer_"] {
+    background: var(--zt-stream-scrim);
+    border: 1px solid var(--zt-edge);
+    color: #fff6fc;
+}
+
+#app-mount [class*="pictureInPictureVideo_"] {
+    background: var(--zt-stream-backdrop);
+    border: 1px solid var(--zt-edge);
+    box-shadow: var(--zt-popover-shadow);
+}
+
+/* --- 4. Server hover and tooltips --- */
+#app-mount [class*="tooltip_"]:not([class*="tooltipBrand_"]):not([class*="tooltipRed_"]):not([class*="tooltipGreen_"]),
+#app-mount [class*="tooltipPrimary_"],
+#app-mount [class*="listItemTooltip_"] {
+    background-color: var(--zt-surface);
+    color: var(--zt-text);
+    border: 1px solid var(--zt-edge);
+    box-shadow: var(--zt-popover-shadow);
+    --background-surface-high: var(--zt-surface);
+    --background-surface-highest: var(--zt-surface-raised);
+    --background-base-lowest: var(--zt-surface-alt);
+    --border-subtle: var(--zt-edge);
+    --text-default: var(--zt-text);
+    --text-strong: var(--zt-text);
+    --text-muted: var(--zt-muted);
+    --tooltip-pointer-bg: var(--zt-surface);
+}
+
+#app-mount [class*="tooltipContent_"],
+#app-mount [class*="guildTooltipWrapper_"],
+#app-mount [class*="guildNameText_"] {
+    color: var(--zt-text);
+}
+
+#app-mount [class*="stageListenerPill_"] {
+    background-color: var(--zt-surface-alt);
+    border: 1px solid var(--zt-edge);
+    color: var(--zt-text);
+}
+
+#app-mount [class*="caretIcon_"] [class*="caretFill_"] {
+    fill: var(--zt-surface);
+}
+
+#app-mount [class*="caretIcon_"] [class*="caretStroke_"] {
+    stroke: var(--zt-edge);
+}
+
+#app-mount [class*="tooltipPrimary_"] [class*="tooltipPointer_"] {
+    border-top-color: var(--zt-surface);
+}
+
+/* --- 5. User Right-Click Context Menus & Submenus --- */
+#app-mount [role="menu"][class*="menu_"],
+#app-mount [class*="menu_"][class*="flexible_"],
+#app-mount [class*="menu_"][class*="fixed_"],
+#app-mount [class*="submenu_"] {
+    background: var(--zt-menu-surface);
+    border: 1px solid var(--zt-edge);
+    border-radius: 10px;
+    box-shadow: var(--zt-popover-shadow);
+    color: var(--zt-text);
+    --background-surface-high: var(--zt-menu-surface);
+    --background-surface-higher: var(--zt-menu-surface);
+    --background-mod-subtle: var(--zt-hover);
+    --border-subtle: var(--zt-edge);
+    --app-frame-border: var(--zt-edge);
+    --text-default: var(--zt-text);
+    --text-strong: var(--zt-text);
+    --text-muted: var(--zt-muted);
+    --text-subtle: var(--zt-muted);
+    --text-brand: var(--zt-accent);
+    --interactive-text-default: var(--zt-text);
+    --interactive-text-hover: var(--zt-text);
+    --interactive-text-active: var(--zt-text);
+    --interactive-background-hover: var(--zt-hover);
+    --interactive-background-active: var(--zt-selected);
+    --control-brand-foreground-new: var(--zt-accent);
+    --text-feedback-critical: var(--zt-danger);
+    --icon-feedback-critical: var(--zt-danger);
+    --background-feedback-mod-critical: var(--zt-danger-bg);
+}
+
+#app-mount :is([role="menu"][class*="menu_"], [class*="submenu_"]) [class*="separator_"] {
+    border-bottom-color: var(--zt-edge);
+}
+
+#app-mount :is([role="menu"][class*="menu_"], [class*="submenu_"]) [class*="colorDefault_"][class*="focused_"] {
+    background-color: var(--zt-selected);
+    border-radius: 6px;
+    color: var(--zt-text);
+}
+
+#app-mount :is([role="menu"][class*="menu_"], [class*="submenu_"]) [class*="colorDefault_"][class*="focused_"] :is([class*="label_"], [class*="caret_"], [class*="subtext_"], [class*="icon_"]) {
+    color: var(--zt-text);
+}
+
+#app-mount :is([role="menu"][class*="menu_"], [class*="submenu_"]) [class*="colorDanger_"] {
+    color: var(--zt-danger);
+}
+
+#app-mount :is([role="menu"][class*="menu_"], [class*="submenu_"]) [class*="colorDanger_"][class*="focused_"] {
+    background-color: var(--zt-danger-bg);
+    border-radius: 6px;
+    color: var(--zt-danger);
+}
+
+#app-mount [role="menu"][class*="menu_"] [class*="groupLabel_"] {
+    color: var(--zt-muted);
+}
+
+#app-mount [role="menu"][class*="menu_"] [class*="button_"][role="menuitem"],
+#app-mount [role="menu"][class*="menu_"] [class*="sliderContainer_"] {
+    background-color: var(--zt-surface-alt);
+    border-color: var(--zt-edge);
+}
+
+#app-mount [role="menu"][class*="menu_"] [class*="button_"][role="menuitem"]:hover {
+    background-color: var(--zt-selected);
+}
+
+/* --- 6. Emoji / GIF / Sticker / Soundboard Menus (Expression Picker) & Quick Reactions --- */
+#app-mount [class*="drawerSizingWrapper_"],
+#app-mount :not([class*="emojiPickerHasTabWrapper_"]) > [class*="emojiPicker_"] {
+    --background-surface-high: var(--zt-menu-surface);
+    --background-surface-higher: var(--zt-surface-alt);
+    --background-surface-highest: var(--zt-surface-raised);
+    --background-base-low: var(--zt-selected);
+    --background-base-lower: var(--zt-surface-alt);
+    --background-base-lowest: var(--zt-input-bg);
+    --background-mod-subtle: var(--zt-hover);
+    --background-mod-normal: var(--zt-selected);
+    --background-mod-strong: var(--zt-selected);
+    --custom-expression-picker-list-background: transparent;
+    --custom-expression-picker-sticky-header-background: rgb(var(--zt-panel));
+    --custom-emoji-picker-item-selected-background: var(--zt-selected);
+    --custom-soundboard-button-background: var(--zt-activity-bg);
+    --input-background-default: var(--zt-input-bg);
+    --input-border-default: var(--zt-input-border);
+    --border-subtle: var(--zt-edge);
+    --border-normal: var(--zt-edge);
+    --text-default: var(--zt-text);
+    --text-strong: var(--zt-text);
+    --text-muted: var(--zt-muted);
+    --text-subtle: var(--zt-muted);
+    --interactive-text-default: var(--zt-muted);
+    --interactive-text-hover: var(--zt-text);
+    --interactive-text-active: var(--zt-text);
+    --interactive-background-hover: var(--zt-hover);
+    --interactive-background-selected: var(--zt-selected);
+    --control-secondary-background-hover: var(--zt-hover);
+    --control-secondary-background-active: var(--zt-selected);
+    color: var(--zt-text);
+}
+
+#app-mount [class*="drawerSizingWrapper_"] [class*="contentWrapper_"],
+#app-mount [class*="emojiPicker_"] {
+    background-color: var(--zt-menu-surface);
+    border: 1px solid var(--zt-edge);
+    box-shadow: var(--zt-popover-shadow);
+}
+
+#app-mount [class*="drawerSizingWrapper_"] [class*="emojiPicker_"],
+#app-mount [class*="emojiPickerHasTabWrapper_"] [class*="emojiPicker_"] {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+#app-mount :is([class*="drawerSizingWrapper_"], [class*="positionContainer_"], [class*="layerContainer_"])
+    [class^="wrapper_"]:has(> [class*="emojiPicker_"]),
+#app-mount [class*="drawerSizingWrapper_"] [class*="chrome_"],
+#app-mount [class*="emojiPicker_"] [class*="bodyWrapper_"],
+#app-mount [class*="emojiPicker_"] [class*="header_"],
+#app-mount [class*="drawerSizingWrapper_"] [class*="results_"],
+#app-mount [class*="drawerSizingWrapper_"] [class*="gifGrid_"] {
+    background: transparent;
+}
+
+#app-mount [class*="drawerSizingWrapper_"] [class*="navButton_"] {
+    color: var(--zt-muted);
+}
+
+#app-mount [class*="drawerSizingWrapper_"] [class*="navButton_"]:hover {
+    background-color: var(--zt-hover);
+    color: var(--zt-text);
+}
+
+#app-mount [class*="drawerSizingWrapper_"] [class*="navButtonActive_"] {
+    background-color: var(--zt-selected);
+    color: var(--zt-text);
+}
+
+#app-mount :is([class*="drawerSizingWrapper_"], [class*="emojiPicker_"]) [class*="categoryList_"] {
+    background-color: var(--zt-picker-tint);
+    border-inline-end: 1px solid var(--zt-edge);
+}
+
+#app-mount :is([class*="drawerSizingWrapper_"], [class*="emojiPicker_"]) [class*="inspector_"] {
+    background-color: var(--zt-picker-tint);
+    border-color: var(--zt-edge);
+    backdrop-filter: none;
+}
+
+#app-mount :is([class*="drawerSizingWrapper_"], [class*="emojiPicker_"]) [class*="inspector_"]::before {
+    background-color: transparent;
+}
+
+#app-mount [class*="emojiPickerListWrapper_"] [class*="wrapper_"],
+#app-mount [class*="categorySection_"] > [class*="wrapper_"] {
+    background-color: rgb(var(--zt-panel));
+    border-color: var(--zt-edge);
+}
+
+/* Overrides Discord's own !important on .emojiHeader_ */
+#app-mount [class*="emojiHeader_"] {
+    background-color: rgb(var(--zt-panel)) !important;
+}
+
+#app-mount [class*="buttons_"] [role="group"][class*="wrapper_"],
+#app-mount [class*="buttons_"] [class*="buttonsInner_"] {
+    background-color: var(--zt-menu-surface);
+    border: 1px solid var(--zt-edge);
+    box-shadow: var(--zt-popover-shadow);
+    color: var(--zt-text);
+    --background-surface-high: var(--zt-menu-surface);
+    --background-surface-highest: var(--zt-menu-surface);
+    --border-subtle: var(--zt-edge);
+    --interactive-text-default: var(--zt-muted);
+    --interactive-text-hover: var(--zt-text);
+    --interactive-text-active: var(--zt-text);
+    --interactive-background-hover: var(--zt-hover);
+    --interactive-background-active: var(--zt-selected);
+    --interactive-background-selected: var(--zt-selected);
+}
+
+#app-mount [class*="buttons_"] [class*="buttonsInner_"] [role="group"][class*="wrapper_"] {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+#app-mount [class*="buttons_"] :is([role="group"][class*="wrapper_"], [class*="buttonsInner_"]) [class*="button_"]:hover {
+    background-color: var(--zt-hover);
+    color: var(--zt-text);
+}
+
+#app-mount [class*="buttons_"] :is([role="group"][class*="wrapper_"], [class*="buttonsInner_"]) [class*="button_"][class*="selected_"] {
+    background-color: var(--zt-selected);
+    color: var(--zt-text);
+}
+
+#app-mount [class*="emojiItemSelected_"] {
+    background-color: var(--zt-selected);
+    border-radius: 6px;
+}
+
+#app-mount [class*="diversitySelectorOptions_"],
+#app-mount [class*="diversitySelectorPopout_"] {
+    background-color: var(--zt-surface-raised);
+    border: 1px solid var(--zt-edge);
+    box-shadow: var(--zt-popover-shadow);
+}
+
+#app-mount [class*="drawerSizingWrapper_"] [class*="categoryBar_"] {
+    background-color: var(--zt-surface-raised);
+    border-color: var(--zt-edge);
+}
+
+#app-mount [class*="drawerSizingWrapper_"] [class*="categoryFade_"] {
+    background-color: var(--zt-stream-scrim);
+}
+
+#app-mount [class*="drawerSizingWrapper_"] [class*="searchBar_"] {
+    background-color: var(--zt-input-bg);
+    border: 1px solid var(--zt-input-border);
+}
+
+#app-mount [class*="soundButtonWrapper_"] {
+    background: var(--zt-activity-bg);
+    border: 1px solid var(--zt-edge);
+}
+
+#app-mount [class*="soundButton_"]:hover {
+    background: var(--zt-activity-bg-hover);
+    border-color: var(--zt-activity-border-hover);
+}
+
+/* --- 7. DM User Right Sidebar & Non-Custom User Profiles (Preserves Nitro Profiles) --- */
+#app-mount [class*="profilePanel_"] {
+    background: transparent;
+    border-inline-start: 1px solid var(--zt-edge);
+}
+
+#app-mount :is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout, .user-profile-modal, .user-profile-modal-v2):not(.custom-user-profile-theme) {
+    color: var(--zt-text);
+    --background-surface-high: var(--zt-surface);
+    --background-surface-higher: var(--zt-surface-raised);
+    --background-surface-highest: var(--zt-surface-raised);
+    --background-base-low: var(--zt-surface);
+    --background-base-lower: var(--zt-surface-alt);
+    --background-base-lowest: var(--zt-input-bg);
+    --chat-background-default: var(--zt-rail);
+    --background-mod-subtle: var(--zt-hover);
+    --background-mod-muted: var(--zt-hover);
+    --background-mod-normal: var(--zt-selected);
+    --user-profile-overlay-background: var(--zt-activity-bg);
+    --user-profile-overlay-background-hover: var(--zt-activity-bg-hover);
+    --user-profile-background-hover: var(--zt-hover);
+    --user-profile-border: var(--zt-edge);
+    --card-background-default: var(--zt-activity-bg);
+    --card-border-default: var(--zt-edge);
+    --input-background-default: var(--zt-input-bg);
+    --input-border-default: var(--zt-input-border);
+    --border-subtle: var(--zt-edge);
+    --border-muted: var(--zt-edge);
+    --text-default: var(--zt-text);
+    --text-strong: var(--zt-text);
+    --text-muted: var(--zt-muted);
+    --text-subtle: var(--zt-muted);
+    --text-link: var(--zt-accent);
+    --text-brand: var(--zt-accent);
+    --interactive-text-default: var(--zt-muted);
+    --interactive-text-hover: var(--zt-text);
+    --interactive-text-active: var(--zt-text);
+    --interactive-background-hover: var(--zt-hover);
+    --interactive-background-selected: var(--zt-selected);
+    --control-secondary-background-default: var(--zt-hover);
+    --control-secondary-background-hover: var(--zt-selected);
+}
+
+#app-mount :is(.user-profile-sidebar, .user-profile-sidebar-redesign):not(.custom-user-profile-theme) {
+    background: var(--zt-rail);
+    border-inline-start: 1px solid var(--zt-edge);
+}
+
+#app-mount :is(.user-profile-popout, .user-profile-modal, .user-profile-modal-v2):not(.custom-user-profile-theme) {
+    background: var(--zt-surface);
+    border: 1px solid var(--zt-edge);
+    box-shadow: var(--zt-popover-shadow);
+}
+
+#app-mount :is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout, .user-profile-modal, .user-profile-modal-v2):not(.custom-user-profile-theme) [class*="inner_"] {
+    background: transparent;
+}
+
+#app-mount :is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout, .user-profile-modal, .user-profile-modal-v2):not(.custom-user-profile-theme) [class*="overlay_"] {
+    background: var(--zt-activity-bg);
+    border: 1px solid var(--zt-edge);
+}
+
+#app-mount :is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout, .user-profile-modal-v2):not(.custom-user-profile-theme) [class*="banner_"] {
+    background-color: var(--zt-surface-alt);
+}
+
+#app-mount :is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout, .user-profile-modal-v2):not(.custom-user-profile-theme) [class*="note_"] textarea {
+    background-color: var(--zt-input-bg);
+    border: 1px solid transparent;
+    color: var(--zt-text);
+}
+
+#app-mount :is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout, .user-profile-modal-v2):not(.custom-user-profile-theme) [class*="note_"] textarea:focus {
+    border-color: var(--zt-accent);
+}
+
+/* --- 8. Search, Pinned/Inbox/Threads, Autocomplete, Modals, Quick Switcher, Forum, Chat Polish --- */
+#app-mount [class*="searchResultsWrap_"] {
+    background: var(--zt-rail);
+    border-inline-start: 1px solid var(--zt-edge);
+    color: var(--zt-text);
+    --background-base-lowest: var(--zt-surface-alt);
+    --background-base-lower: var(--zt-surface-alt);
+    --background-surface-high: var(--zt-surface);
+    --border-subtle: var(--zt-edge);
+    --app-frame-border: var(--zt-edge);
+    --text-default: var(--zt-text);
+    --text-strong: var(--zt-text);
+    --text-muted: var(--zt-muted);
+}
+
+#app-mount [class*="searchResultsWrap_"] [class*="searchHeader_"] {
+    background: var(--zt-surface-alt);
+    border-bottom: 1px solid var(--zt-edge);
+}
+
+#app-mount [class*="searchResultsWrap_"] [class*="searchResult_"],
+#app-mount [class*="searchPopout_"] {
+    background: var(--zt-surface);
+    border: 1px solid var(--zt-edge);
+    border-radius: 10px;
+}
+
+#app-mount [class*="messagesPopoutWrap_"],
+#app-mount [class*="recentMentionsPopout_"],
+#app-mount [class*="browser_"][role="dialog"],
+#app-mount [class*="browser_"] [class*="pane_"] {
+    background: var(--zt-surface);
+    border: 1px solid var(--zt-edge);
+    box-shadow: var(--zt-popover-shadow);
+    color: var(--zt-text);
+    --background-surface-high: var(--zt-surface);
+    --background-surface-higher: var(--zt-surface-raised);
+    --background-base-low: var(--zt-surface);
+    --background-base-lower: var(--zt-surface-alt);
+    --background-mod-subtle: var(--zt-hover);
+    --background-mod-strong: var(--zt-selected);
+    --border-subtle: var(--zt-edge);
+    --border-muted: var(--zt-edge);
+    --text-default: var(--zt-text);
+    --text-strong: var(--zt-text);
+    --text-muted: var(--zt-muted);
+}
+
+#app-mount [class*="messagesPopoutWrap_"] [class*="header_"],
+#app-mount [class*="recentMentionsPopout_"] [class*="header_"] {
+    background-color: var(--zt-surface-alt);
+    border-bottom: 1px solid var(--zt-edge);
+}
+
+#app-mount [class*="messagesPopoutWrap_"] [class*="messageGroupWrapper_"] {
+    background-color: var(--zt-activity-bg);
+    border-color: var(--zt-edge);
+}
+
+#app-mount [class*="autocomplete_"] {
+    background-color: var(--zt-surface);
+    border: 1px solid var(--zt-edge);
+    box-shadow: var(--zt-popover-shadow);
+    color: var(--zt-text);
+    --background-surface-high: var(--zt-surface);
+    --background-base-lowest: var(--zt-surface-alt);
+    --border-subtle: var(--zt-edge);
+    --text-default: var(--zt-text);
+    --text-strong: var(--zt-text);
+    --text-muted: var(--zt-muted);
+    --interactive-text-default: var(--zt-text);
+    --interactive-background-hover: var(--zt-selected);
+}
+
+#app-mount [class*="autocomplete_"] [class*="categoryHeader_"] {
+    background-color: var(--zt-surface-alt);
+    color: var(--zt-muted);
+}
+
+#app-mount [class*="autocomplete_"] [aria-selected="true"] > [class*="base_"],
+#app-mount [class*="autocomplete_"] [class*="selected_"] {
+    background-color: var(--zt-selected);
+    color: var(--zt-text);
+}
+
+#app-mount [role="dialog"][class*="root_"]:not([class*="outerContainer_"] > [class*="modal_"]):not([class*="standardSidebarView_"]),
+#app-mount [class*="modalRoot_"]:not([class*="outerContainer_"] > [class*="modal_"]) {
+    background-color: var(--zt-surface);
+    border: 1px solid var(--zt-edge);
+    box-shadow: var(--zt-popover-shadow);
+    color: var(--zt-text);
+    --modal-background: var(--zt-surface);
+    --modal-footer-background: var(--zt-surface-alt);
+    --background-base-low: var(--zt-surface);
+    --background-base-lower: var(--zt-surface-alt);
+    --background-base-lowest: var(--zt-input-bg);
+    --background-surface-high: var(--zt-surface);
+    --background-surface-higher: var(--zt-surface-raised);
+    --background-mod-subtle: var(--zt-hover);
+    --background-mod-normal: var(--zt-selected);
+    --input-background-default: var(--zt-input-bg);
+    --input-border-default: var(--zt-input-border);
+    --input-placeholder-text-default: var(--zt-muted);
+    --border-subtle: var(--zt-edge);
+    --border-normal: var(--zt-edge);
+    --text-default: var(--zt-text);
+    --text-strong: var(--zt-text);
+    --text-muted: var(--zt-muted);
+    --text-subtle: var(--zt-muted);
+    --text-link: var(--zt-accent);
+    --interactive-background-hover: var(--zt-hover);
+    --interactive-background-selected: var(--zt-selected);
+}
+
+#app-mount [role="dialog"][class*="root_"] [class*="footer_"],
+#app-mount [class*="modalRoot_"] [class*="footer_"] {
+    background-color: var(--zt-surface-alt);
+    border-top: 1px solid var(--zt-edge);
+}
+
+#app-mount [class*="quickswitcher_"] {
+    background-color: var(--zt-surface);
+    border: 1px solid var(--zt-edge);
+    box-shadow: var(--zt-popover-shadow);
+    color: var(--zt-text);
+    --input-background-default: var(--zt-input-bg);
+    --input-border-default: var(--zt-input-border);
+    --input-placeholder-text-default: var(--zt-muted);
+    --background-base-lowest: var(--zt-surface-alt);
+    --background-mod-normal: transparent;
+    --border-subtle: var(--zt-edge);
+    --text-default: var(--zt-text);
+    --text-strong: var(--zt-text);
+    --text-muted: var(--zt-muted);
+}
+
+#app-mount [class*="quickswitcher_"] [class*="input_"]:focus {
+    border-color: var(--zt-accent);
+}
+
+#app-mount [class*="quickswitcher_"] [class*="resultFocused_"],
+#app-mount [class*="quickswitcher_"] [aria-selected="true"] {
+    background-color: var(--zt-selected);
+    border-radius: 6px;
+}
+
+/* Overrides Discord's own !important on .quickswitcher_ .scroller_::-webkit-scrollbar-track */
+#app-mount [class*="quickswitcher_"] [class*="scroller_"]::-webkit-scrollbar-track {
+    background-color: transparent !important;
+}
+
+#app-mount [role="listbox"][class*="popout_"],
+#app-mount [class*="lookFilled_"][class*="popout_"] {
+    background-color: var(--zt-menu-surface);
+    border: 1px solid var(--zt-edge);
+    box-shadow: var(--zt-popover-shadow);
+    color: var(--zt-text);
+    --background-surface-higher: var(--zt-menu-surface);
+    --background-mod-subtle: var(--zt-hover);
+    --interactive-background-hover: var(--zt-hover);
+    --interactive-background-selected: var(--zt-selected);
+    --text-default: var(--zt-text);
+    --text-subtle: var(--zt-muted);
+    --interactive-text-hover: var(--zt-text);
+    --interactive-text-active: var(--zt-text);
+}
+
+#app-mount [class*="mainCard_"] {
+    background: var(--zt-activity-bg);
+    border: 1px solid var(--zt-edge);
+    color: var(--zt-text);
+}
+
+#app-mount [class*="mainCard_"]:hover {
+    background: var(--zt-activity-bg-hover);
+    border-color: var(--zt-activity-border-hover);
+}
+
+#app-mount [class*="mainCard_"] [class*="pill_"] {
+    background-color: var(--zt-activity-inner);
+    border: 1px solid var(--zt-edge);
+    color: var(--zt-text);
+}
+
+#app-mount [class*="embedFull_"] {
+    background: var(--zt-activity-bg);
+    border-color: var(--zt-edge);
+    color: var(--zt-text);
+}
+
+#app-mount [class*="replyBar_"],
+#app-mount [class*="threadSuggestionBar_"],
+#app-mount [class*="attachedBars_"] {
+    background: var(--zt-surface-alt);
+    border-color: var(--zt-edge);
+    color: var(--zt-text);
+}
+
+#app-mount [class*="barBase_"][class*="bottomBar_"],
+#app-mount [class*="jumpToPresentBar_"] {
+    background-color: var(--zt-surface-raised);
+    border-color: var(--zt-edge);
+    color: var(--zt-text);
+}
+
+#app-mount [class*="markup_"] code,
+#app-mount [class*="markup_"] .hljs,
+#app-mount [class*="newMosaicStyle_"] [class*="textContainer_"] {
+    background: var(--zt-surface-alt);
+    border-color: var(--zt-edge);
+    color: var(--zt-text);
+    --text-code: var(--zt-text);
+}
+
+#app-mount [class*="newMosaicStyle_"] [class*="footer_"] {
+    background-color: var(--zt-surface);
+    border-color: var(--zt-edge);
+}
+
+#app-mount [class*="toast_"] [class*="messageContentWrapper_"],
+#app-mount [role="status"][class*="wrapper_"] {
+    background-color: var(--zt-surface-raised);
+    border: 1px solid var(--zt-edge);
+    box-shadow: var(--zt-popover-shadow);
+    color: var(--zt-text);
+}
+
+#app-mount ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--zt-scrollbar-thumb-hover);
+}

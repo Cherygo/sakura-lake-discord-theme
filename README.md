@@ -1,44 +1,70 @@
-# Sakura Lake — Discord / Vencord Theme
+# Vencord themes
 
-An animated 4K day/night cherry blossom lake theme for **Discord** (via [Vencord](https://vencord.dev/) or Vesktop), featuring drifting vector petals, shimmering water glints, adaptive main-menu vs. chat backdrop tints, frosted glass activity cards, and full UI coverage across settings, streams, tooltips, menus, pickers, and non-Nitro profiles.
+Three animated 4K themes for Discord with [Vencord](https://vencord.dev/) or Vesktop. Each theme ships as a single CSS file with the artwork and animations built in. Enable one at a time.
 
-All artwork is embedded directly inside `Sakura-Lake.theme.css` (4K `4:4:4` AVIF day/night scenes + GPU-composited static SVG petal & water-glint layers), so it works offline with zero external requests and minimal CPU/GPU overhead even on high-refresh-rate displays.
+| Theme | Appearance | Motion |
+| --- | --- | --- |
+| [Sakura Lake](./Sakura-Lake.theme.css) | A sunlit lake in Light mode and a moonlit lake in dark modes | Cherry petals and rippling reflections |
+| [Zero Two · Thorn Garden](./zero-two/Zero-Two-Thorn-Garden.theme.css) | Crimson roses, warm pink accents and a rose Home icon | Drifting petals and soft points of light |
+| [Zero Two · Phantom Signal](./zero-two/Zero-Two-Phantom-Signal.theme.css) | A midnight lake, cyan accents and a two-tone Home icon | A faint scanline and shimmering water |
 
-## Installation
+| [Thorn Garden](./zero-two/art/roses-4K.jpg) | [Phantom Signal](./zero-two/art/signal-4K.jpg) |
+| --- | --- |
+| ![Zero Two surrounded by crimson roses](./zero-two/art/roses-4K.jpg) | ![Zero Two beside a dark lake beneath a circular emblem](./zero-two/art/signal-4K.jpg) |
 
-### Local Theme (Recommended)
-1. Download [`Sakura-Lake.theme.css`](./Sakura-Lake.theme.css).
-2. Open Discord **User Settings → Themes → Local Themes → Open Themes Folder**.
-3. Copy `Sakura-Lake.theme.css` into the folder.
-4. Click **Load missing Themes** and enable **Sakura Lake**.
+## Online installation
 
-### Online Theme URL
-In **User Settings → Themes → Online Themes**, paste:
+Open **User Settings → Vencord → Themes → Online Themes** and paste one URL. If you already use Sakura Lake, replace the old URL with the one below to follow this repository under its new name.
+
+**Sakura Lake**
+
 ```text
-https://raw.githubusercontent.com/Cherygo/sakura-lake-discord-theme/main/Sakura-Lake.theme.css
+https://raw.githubusercontent.com/Cherygo/vencord-themes/main/Sakura-Lake.theme.css
 ```
 
-## Appearance & Customization
+**Zero Two · Thorn Garden**
 
-- **Night / Day Switching:** Follows Discord's **Dark** (moonlit lake) and **Light** (sunlit lake) appearance settings automatically.
-- **Backdrop & Pane Tints:** Lighter tint on the Friends / main menu (`0.35` night / `0.4` day) with a soft center backdrop (`--sakura-friends`), slightly deeper channel/DM sidebar (`--sakura-sidebar`), and a deeper tint inside chats (`0.8` night / `0.9` day) with zero root `:has()` overhead.
-- **Full UI Coverage (v1.3.0):**
-  - **Custom Home Glyph:** Replaces the Discord Home icon with an embedded cherry blossom SVG while keeping Discord's own button hit area, hover/selection state, focus ring, and badges intact.
-  - **Settings Menus:** Single-layer translucent User Settings, Server Settings, modern Settings Modal, and Vencord Settings cards/inputs with a subtle sidebar tonal tint and no double-stacked backgrounds.
-  - **Currently Played Game & Activity Panels:** Bottom-left game/voice/listening-along dock, Active Now cards, Member List activity cards, and non-Nitro profile activity cards.
-  - **Stream Framing:** Replaces pure `#000` stream pillarboxing/letterboxing black bars with a translucent Sakura Lake backdrop (`--sakura-stream-backdrop`) and soft scrim controls.
-  - **Tooltips, Menus & Pickers:** Lag-free server hover popups (zero `backdrop-filter`), right-click context menus/submenus, Emoji / GIF / Sticker / Soundboard expression pickers, quick reaction pickers, and message hover quick-action toolbars.
-  - **Non-Custom Profiles:** DM right-side user profile sidebar, popouts, and profile modals when a user has no custom Nitro theme (`.custom-user-profile-theme` is strictly preserved).
-  - **Additional Surfaces:** Search sidebar/popout, Pinned/Inbox/Threads popouts, chat autocomplete, modals & Quick Switcher (`Ctrl+K`), select dropdowns, forum post cards, embeds, code blocks, toasts, and thin scrollbars.
-- **Pause Animation:** Set `--sakura-motion: none;` in QuickCSS (also honors your OS reduced-motion setting automatically).
+```text
+https://raw.githubusercontent.com/Cherygo/vencord-themes/main/zero-two/Zero-Two-Thorn-Garden.theme.css
+```
 
-Override any variable in **Settings → Vencord → Edit QuickCSS** without modifying the file:
+**Zero Two · Phantom Signal**
+
+```text
+https://raw.githubusercontent.com/Cherygo/vencord-themes/main/zero-two/Zero-Two-Phantom-Signal.theme.css
+```
+
+## Local installation
+
+1. Download [Sakura Lake](https://raw.githubusercontent.com/Cherygo/vencord-themes/main/Sakura-Lake.theme.css) or [both Zero Two themes](https://github.com/Cherygo/vencord-themes/raw/refs/heads/main/zero-two/Zero-Two-Vencord.zip). Extract the ZIP if you chose Zero Two.
+2. Open **User Settings → Vencord → Themes → Local Themes → Open Themes Folder**.
+3. Copy the `.theme.css` files into that folder. Choose **Load missing Themes** if needed, then enable one theme.
+
+## Appearance and motion
+
+All three themes have separate tints for Friends and chats. They also style activity cards, settings, menus, tooltips, expression pickers, stream margins and profiles without custom colors.
+
+The themes respect reduced motion. To turn off wallpaper animation manually, paste this into **Settings → Vencord → Edit QuickCSS**. Remove the rule to resume motion.
+
+```css
+:root {
+    --sakura-motion: none !important;
+    --zt-motion: none !important;
+}
+```
+
+### Zero Two
+
+Both editions keep their artwork when you switch between light and dark appearances. See the [Zero Two guide](./zero-two/README.md) for contrast controls, source files and build instructions.
+
+### Sakura Lake
+
+These QuickCSS settings show the default tints, activity card styling and stream background. Increase a tint toward 1 to darken the night scene or lighten the day scene behind text.
 
 ```css
 :root {
     --sakura-night-tint: 0.35;
     --sakura-day-tint: 0.4;
-    --sakura-motion: block;
 }
 
 #app-mount {

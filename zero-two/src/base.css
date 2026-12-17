@@ -1,0 +1,120 @@
+/* Set --zt-motion to none in QuickCSS to keep just the wallpaper. */
+:root {
+    --zt-motion: block;
+}
+
+#app-mount {
+    --zt-tint: var(--zt-dark-tint);
+    --zt-chat-tint: var(--zt-dark-chat);
+    --zt-menu-alpha: 84%;
+    --zt-accent: rgb(var(--zt-key));
+    --zt-hover: rgb(var(--zt-key) / 12%);
+    --zt-selected: rgb(var(--zt-key) / 21%);
+    --zt-edge: rgb(var(--zt-key) / 19%);
+    --zt-rail: rgb(var(--zt-ink) / 36%);
+    --zt-sidebar: rgb(var(--zt-ink) / 54%);
+    --zt-friends: rgb(var(--zt-ink) / 33%);
+    --zt-card: rgb(var(--zt-panel) / 86%);
+    --zt-activity-bg: rgb(var(--zt-panel) / 77%);
+    --zt-activity-bg-hover: rgb(var(--zt-raised) / 89%);
+    --zt-activity-inner: rgb(var(--zt-ink) / 46%);
+    --zt-activity-border: var(--zt-edge);
+    --zt-activity-border-hover: rgb(var(--zt-key) / 55%);
+    --zt-activity-radius: 12px;
+    --zt-surface: rgb(var(--zt-panel) / 93%);
+    --zt-menu-surface: rgb(var(--zt-panel) / var(--zt-menu-alpha));
+    --zt-picker-tint: rgb(var(--zt-ink) / 22%);
+    --zt-surface-alt: rgb(var(--zt-ink) / 89%);
+    --zt-surface-raised: rgb(var(--zt-raised) / 95%);
+    --zt-settings-sidebar: rgb(var(--zt-ink) / 20%);
+    --zt-settings-content: var(--zt-menu-surface);
+    --zt-input-bg: rgb(var(--zt-ink) / 76%);
+    --zt-input-border: rgb(var(--zt-key) / 26%);
+    --zt-stream-backdrop: rgb(var(--zt-ink) / 64%);
+    --zt-stream-scrim: rgb(7 9 18 / 76%);
+    --zt-danger: #ff8598;
+    --zt-danger-bg: rgb(255 87 120 / 20%);
+    --zt-popover-shadow: 0 4px 12px rgb(6 4 14 / 38%);
+    --zt-scrollbar-thumb: rgb(var(--zt-key) / 32%);
+    --zt-scrollbar-thumb-hover: rgb(var(--zt-key) / 52%);
+    --scrollbar-thin-thumb: var(--zt-scrollbar-thumb);
+    --scrollbar-thin-track: transparent;
+    --scrollbar-auto-thumb: var(--zt-scrollbar-thumb);
+    --scrollbar-auto-track: transparent;
+    isolation: isolate;
+    overflow: hidden;
+    background: rgb(var(--zt-ink)) center / cover no-repeat;
+}
+
+.theme-light #app-mount {
+    --zt-tint: var(--zt-light-tint);
+    --zt-chat-tint: var(--zt-light-chat);
+    --zt-menu-alpha: 88%;
+    --zt-danger: #af1034;
+    --zt-danger-bg: rgb(197 24 61 / 14%);
+    --zt-popover-shadow: 0 4px 12px rgb(27 12 33 / 17%);
+}
+
+#app-mount::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    contain: strict;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgb(var(--zt-ink) / 32%), transparent 14% 86%, rgb(var(--zt-ink) / 15%)),
+                rgb(var(--zt-ink) / var(--zt-tint));
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (prefers-contrast: no-preference) {
+    #app-mount::before,
+    #app-mount :is([class^="app_"], [class*=" app_"], [class^="layers_"], [class*=" layers_"])
+        > :is([class^="bg_"], [class*=" bg_"])::before {
+        content: "";
+        display: var(--zt-motion);
+        position: absolute;
+        inset: 0;
+        contain: strict;
+        pointer-events: none;
+    }
+
+    #app-mount::before {
+        z-index: -2;
+        background-image: var(--zt-drift);
+        inset: var(--zt-drift-inset);
+        animation: var(--zt-drift-animation);
+    }
+
+    #app-mount :is([class^="app_"], [class*=" app_"], [class^="layers_"], [class*=" layers_"])
+        > :is([class^="bg_"], [class*=" bg_"])::before {
+        top: var(--zt-lights-top, 0);
+        height: var(--zt-lights-height, 100%);
+        background: url("lights.svg") center / cover no-repeat;
+        animation: zt-shimmer 4s steps(8) infinite;
+    }
+
+    @keyframes zt-shimmer {
+        0%, 100% { opacity: .06; }
+        50% { opacity: .66; }
+    }
+}
+
+.high-contrast-mode #app-mount {
+    --zt-motion: none;
+    --zt-tint: .97;
+    --zt-menu-alpha: 99%;
+    --zt-surface: rgb(var(--zt-panel));
+    --zt-input-border: var(--zt-accent);
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+    :root #app-mount {
+        --zt-tint: .97;
+        --zt-menu-alpha: 99%;
+        --zt-surface: rgb(var(--zt-panel));
+        --zt-input-border: var(--zt-accent);
+    }
+}
+@media (forced-colors: active) {
+    :root #app-mount { background-image: none; }
+}

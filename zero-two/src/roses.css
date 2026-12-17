@@ -1,0 +1,39 @@
+/**
+ * @name Zero Two • Thorn Garden
+ * @author Cherygo
+ * @version 1.0.0
+ * @description Zero Two amid roses, with drifting crimson petals, points of light and a rose Home icon. Embedded 4K artwork.
+ */
+
+:root {
+    --zt-dark-tint: .49;
+    --zt-dark-chat: .80;
+    --zt-light-tint: .48;
+    --zt-light-chat: .84;
+}
+
+#app-mount {
+    --zt-ink: 18 7 19;
+    --zt-panel: 39 15 31;
+    --zt-raised: 64 25 45;
+    --zt-key: 255 170 196;
+    --zt-text: #fff7fa;
+    --zt-muted: #f3dbe7;
+    --zt-drift: url("petals.svg");
+    --zt-drift-inset: -480px -480px 0 0;
+    --zt-drift-animation: zt-rose-fall 40s steps(480) infinite;
+}
+
+.theme-light #app-mount {
+    --zt-ink: 255 247 249;
+    --zt-panel: 255 243 247;
+    --zt-raised: 255 228 239;
+    --zt-key: 143 14 63;
+    --zt-text: #2b0d1d;
+    --zt-muted: #593047;
+}
+
+@keyframes zt-rose-fall {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-480px, 480px, 0); }
+}
